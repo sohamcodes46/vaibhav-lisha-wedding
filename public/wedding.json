@@ -1,0 +1,435 @@
+{
+  "names": [
+    "Vaibhav",
+    "Lisha"
+  ],
+  "ampersand": "&",
+  "joiner": " & ",
+  "date": "2027-01-28",
+  "timezone": "Asia/Kolkata",
+  "venue": {
+    "name": "Ram Vatika Party Lawns",
+    "address": "Ram Vatika Party Lawns, 2nd 150 Feet Ring Road, Rajkot, Gujarat 360005, India",
+    "city": "Rajkot",
+    "region": "Gujarat",
+    "mapUrl": "https://maps.app.goo.gl/JJnVxx8QMFUtxRi78?g_st=iw"
+  },
+  "hero": {
+    "invocation": "॥ श्री गणेशाय नमः ॥",
+    "ganeshImage": "/vrindavan/assets/hindu-ganesh-gold.webp"
+  },
+  "schedule": {
+    "times": {
+      "weddingCeremony": "17:00",
+      "weddingAfterParty": "22:00"
+    }
+  },
+  "brand": {
+    "name": "Vaibhav & Lisha",
+    "url": "#top"
+  },
+  "languages": [
+    {
+      "code": "en",
+      "label": "EN"
+    },
+    {
+      "code": "gu",
+      "label": "ગુજરાતી"
+    }
+  ],
+  "meta": {
+    "title": "Vaibhav & Lisha · Vrindavan Wedding Invitation",
+    "description": "Join Vaibhav & Lisha for their wedding celebrations in Rajkot on 27–28 January 2027."
+  },
+  "media": {
+    "introVideo": "/vrindavan/videos/ribbon-opening.mp4",
+    "heroVideo": "/vrindavan/videos/krishna-hero.mp4",
+    "introPoster": "/vrindavan/art/intro-first-frame.jpg",
+    "introOpenImage": "/vrindavan/art/envelope-open.jpg",
+    "heroPoster": "/vrindavan/art/hero-first-frame.jpg",
+    "music": "/vrindavan/assets/tum-prem-ho-flute.m4a"
+  },
+  "copy": {
+    "en": {
+      "story.title": "Our Story",
+      "story.p1": "We met on an ordinary afternoon that turned into a conversation neither of us wanted to end.",
+      "story.p2": "Then came long walks, far too many cups of chai, and the slow discovery that the little things felt better together.",
+      "story.p3": "Our families helped turn those quiet moments into a celebration we could all share.",
+      "story.p4": "Now, with their blessings, we can’t wait to begin this next chapter with you beside us.",
+      "story.and": "and",
+      "events.title": "The Wedding",
+      "events.celebrationSubtitle": "VIVAH · WEDDING CEREMONY",
+      "events.openMaps": "View on Map",
+      "events.weddingName1": "{venueName}",
+      "events.weddingName2": "{venueCity}, {venueRegion}",
+      "events.weddingDate": "{weddingFull}",
+      "events.weddingDetail": "Join our families for the wedding rituals, blessings and varmala, followed by an evening of celebration.",
+      "program.sectionTitle": "Our Celebrations",
+      "program.sectionSubtitle": "{venueCity} · India Standard Time",
+      "program.sectionIntro": "Two days of colour, music and celebration with the people we love.",
+      "program.note": "Note : Chandla pratha ane Gift bandh",
+      "dress.cruiseTitle": "With Our",
+      "dress.cruiseTitle2": "Families",
+      "dress.cruiseDate": "{weddingDay}",
+      "dress.cruisePlace": "{couple}",
+      "dress.cruisePlace2": "{venueCity}, {venueRegion}",
+      "dress.cruiseNote": "With the blessings of our elders, we would love to celebrate with you.",
+      "footer.madeBy": "With love from",
+      "hero.scroll": "Scroll down",
+      "music.play": "Play music",
+      "music.pause": "Pause music",
+      "envelope.open": "Open the invitation",
+      "maps.title": "Event Venues",
+      "maps.subtitle": "Choose a celebration to find its pin.",
+      "maps.label": "Choose an event",
+      "maps.open": "Open in Google Maps",
+      "scroll.mode": "Auto-scroll",
+      "scroll.paused": "Paused",
+      "scroll.next": "Next",
+      "hero.inviteLine1": "WE INVITE YOU TO",
+      "hero.inviteLine2": "CELEBRATE OUR WEDDING",
+      "bell.ring": "Ring the temple bell",
+      "bell.hint": "Tap to ring",
+      "bell.unavailable": "Sound is unavailable.",
+      "maps.region": "All celebration venues · tap a peacock pin",
+      "maps.zoomIn": "Zoom in",
+      "maps.zoomOut": "Zoom out",
+      "language.select": "Select language",
+      "app.frameTitle": "Vaibhav & Lisha · Vrindavan wedding invitation"
+    },
+    "gu": {
+      "story.title": "અમારી કહાની",
+      "story.p1": "અમે એક સામાન્ય બપોરે મળ્યા હતા, અને એ વાતચીત એવી ચાલી કે અમારામાંથી કોઈ તેને પૂરી કરવા માંગતું નહોતું.",
+      "story.p2": "પછી લાંબી ચાલવાની સફરો, ચા ના અગણિત કપ, અને ધીમે ધીમે સમજાયું કે નાની નાની ખુશીઓ પણ સાથે હોય ત્યારે વધુ સુંદર લાગે છે.",
+      "story.p3": "અમારા પરિવારોએ તે શાંત પળોને એક એવા ઉત્સવમાં ફેરવી દીધી જેને આપણે સૌ સાથે મળીને ઉજવી શકીએ.",
+      "story.p4": "હવે, તેમના આશીર્વાદ સાથે, અમે તમારા સાથમાં જીવનનો આ નવો અધ્યાય શરૂ કરવા આતુર છીએ.",
+      "story.and": "અને",
+      "events.title": "શુભ લગ્ન",
+      "events.celebrationSubtitle": "વિવાહ · લગ્ન સમારોહ",
+      "events.openMaps": "નકશા પર જુઓ",
+      "events.weddingName1": "{venueName}",
+      "events.weddingName2": "{venueCity}, {venueRegion}",
+      "events.weddingDate": "{weddingFull}",
+      "events.weddingDetail": "લગ્નની વિધિઓ, આશીર્વાદ અને વરમાળામાં અમારા પરિવારો સાથે જોડાઓ, અને ત્યારબાદ આનંદમય ઉજવણીમાં સહભાગી થાઓ.",
+      "program.sectionTitle": "અમારા પ્રસંગો",
+      "program.sectionSubtitle": "{venueCity} · ભારતીય સમય અનુસાર",
+      "program.sectionIntro": "અમારા પ્રિયજનો સાથે રંગ, સંગીત અને ખુશીઓના બે સુંદર દિવસો.",
+      "program.note": "નોંધ : ચાંદલા પ્રથા અને ગિફ્ટ બંધ",
+      "dress.cruiseTitle": "અમારા પરિવાર",
+      "dress.cruiseTitle2": "સાથે",
+      "dress.cruiseDate": "{weddingDay}",
+      "dress.cruisePlace": "{couple}",
+      "dress.cruisePlace2": "{venueCity}, {venueRegion}",
+      "dress.cruiseNote": "વડીલોના આશીર્વાદ સાથે અમે આ ખુશી આપ સૌની સાથે ઉજવવા ઇચ્છીએ છીએ.",
+      "footer.madeBy": "સ્નેહપૂર્વક નિમંત્રણ",
+      "hero.inviteLine1": "અમે આપને સપરિવાર",
+      "hero.inviteLine2": "અમારા લગ્નમાં ભાવભીનું આમંત્રણ પાઠવીએ છીએ",
+      "hero.scroll": "નીચે જાઓ",
+      "music.play": "સંગીત શરૂ કરો",
+      "music.pause": "સંગીત રોકો",
+      "envelope.open": "આમંત્રણ ખોલો",
+      "maps.title": "પ્રસંગ સ્થળો",
+      "maps.subtitle": "નકશા પર સ્થાન જોવા માટે પ્રસંગ પસંદ કરો.",
+      "maps.label": "પ્રસંગ પસંદ કરો",
+      "maps.open": "Google Maps માં ખોલો",
+      "scroll.mode": "ઓટો-સ્ક્રોલ",
+      "scroll.paused": "રોકાયેલ",
+      "scroll.next": "આગળની ગતિ",
+      "bell.ring": "મંદિરની ઘંટડી વગાડો",
+      "bell.hint": "ઘંટડી વગાડો",
+      "bell.unavailable": "ધ્વનિ ઉપલબ્ધ નથી.",
+      "maps.region": "બધા પ્રસંગોના સ્થળો · મોર પિન પર ટૅપ કરો",
+      "maps.zoomIn": "ઝૂમ ઇન",
+      "maps.zoomOut": "ઝૂમ આઉટ",
+      "language.select": "ભાષા પસંદ કરો",
+      "app.frameTitle": "વૈભવ અને લીશા · વૃંદાવન લગ્ન આમંત્રણ"
+    }
+  },
+  "parents": {
+    "groom": "(S/o Arvindbhai & Miraben Karetiya)",
+    "bride": "(D/o Dilipbhai & Chetnaben Kalariya)"
+  },
+  "events": [
+    {
+      "id": "mandap-muhrat",
+      "label": "Mandap Muhrat",
+      "labelGu": "મંડપ મુહૂર્ત",
+      "dayOffset": -1,
+      "time": "08:30",
+      "image": "/vrindavan/assets/hindu-haldi.webp",
+      "venue": "Shree Dhara Lawns",
+      "venueGu": "શ્રી ધારા લોન્સ",
+      "address": "Shree Dhara Lawns, 2nd Ring Rd, opp. Goldwings Cinema, near Satadhar Petroleum, Munjka, Rajkot, Gujarat 360005",
+      "mapQuery": "Shree Dhara Lawns, Munjka, Rajkot",
+      "mapUrl": "https://maps.app.goo.gl/TZjThraLTcUMaM4J8?g_st=iw",
+      "coordinates": [22.28773, 70.73975]
+    },
+    {
+      "id": "carnival",
+      "label": "Carnival",
+      "labelGu": "કાર્નિવલ",
+      "dayOffset": -1,
+      "time": "11:30",
+      "image": "/vrindavan/assets/hindu-mehendi.webp",
+      "venue": "Shree Dhara Lawns",
+      "venueGu": "શ્રી ધારા લોન્સ",
+      "address": "Shree Dhara Lawns, 2nd Ring Rd, opp. Goldwings Cinema, near Satadhar Petroleum, Munjka, Rajkot, Gujarat 360005",
+      "mapQuery": "Shree Dhara Lawns, Munjka, Rajkot",
+      "mapUrl": "https://maps.app.goo.gl/TZjThraLTcUMaM4J8?g_st=iw",
+      "coordinates": [22.28773, 70.73975]
+    },
+    {
+      "id": "bollywood-night",
+      "label": "Bollywood Night",
+      "labelGu": "બોલીવુડ નાઇટ",
+      "dayOffset": -1,
+      "time": "19:00",
+      "image": "/vrindavan/assets/hindu-sangeet.webp",
+      "venue": "Shree Dhara Lawns",
+      "venueGu": "શ્રી ધારા લોન્સ",
+      "address": "Shree Dhara Lawns, 2nd Ring Rd, opp. Goldwings Cinema, near Satadhar Petroleum, Munjka, Rajkot, Gujarat 360005",
+      "mapQuery": "Shree Dhara Lawns, Munjka, Rajkot",
+      "mapUrl": "https://maps.app.goo.gl/TZjThraLTcUMaM4J8?g_st=iw",
+      "coordinates": [22.28773, 70.73975]
+    },
+    {
+      "id": "vagadiye-navanu",
+      "label": "Vagadiye navanu",
+      "labelGu": "વગાડિયે નવાનુ",
+      "dayOffset": 0,
+      "time": "14:45",
+      "image": "/vrindavan/assets/hindu-haldi.webp",
+      "venue": "Ram Vatika Party Lawns",
+      "venueGu": "રામ વાટિકા પાર્ટી લોન્સ",
+      "address": "Ram Vatika Party Lawns, 2nd 150 Feet Ring Road, Rajkot, Gujarat 360005",
+      "mapQuery": "Ram Vatika Party Lawns, Rajkot",
+      "mapUrl": "https://maps.app.goo.gl/JJnVxx8QMFUtxRi78?g_st=iw",
+      "coordinates": [22.26586, 70.77560]
+    },
+    {
+      "id": "var-ghodo",
+      "label": "Var ghodo",
+      "labelGu": "વરઘોડો",
+      "dayOffset": 0,
+      "time": "15:45",
+      "endTime": "16:45",
+      "image": "/vrindavan/assets/hindu-sangeet.webp",
+      "venue": "Ram Vatika Party Lawns",
+      "venueGu": "રામ વાટિકા પાર્ટી લોન્સ",
+      "address": "Ram Vatika Party Lawns, 2nd 150 Feet Ring Road, Rajkot, Gujarat 360005",
+      "mapQuery": "Ram Vatika Party Lawns, Rajkot",
+      "mapUrl": "https://maps.app.goo.gl/JJnVxx8QMFUtxRi78?g_st=iw",
+      "coordinates": [22.26586, 70.77560]
+    },
+    {
+      "id": "varmala",
+      "label": "Varmala",
+      "labelGu": "વરમાળા",
+      "dayOffset": 0,
+      "time": "17:00",
+      "endTime": "17:45",
+      "image": "/vrindavan/assets/hindu-reception.webp",
+      "venue": "Ram Vatika Party Lawns",
+      "venueGu": "રામ વાટિકા પાર્ટી લોન્સ",
+      "address": "Ram Vatika Party Lawns, 2nd 150 Feet Ring Road, Rajkot, Gujarat 360005",
+      "mapQuery": "Ram Vatika Party Lawns, Rajkot",
+      "mapUrl": "https://maps.app.goo.gl/JJnVxx8QMFUtxRi78?g_st=iw",
+      "coordinates": [22.26586, 70.77560]
+    }
+  ],
+  "localized": {
+    "gu": {
+      "names": [
+        "વૈભવ",
+        "લીશા"
+      ],
+      "parents": {
+        "groom": "(અરવિંદભાઈ અને મીરાબેન કારેટીયાના સુપુત્ર)",
+        "bride": "(દિલીપભાઈ અને ચેતનાબેન કલારીયાની સુપુત્રી)"
+      },
+      "venueName": "રામ વાટિકા પાર્ટી લોન્સ",
+      "venueCity": "રાજકોટ",
+      "venueRegion": "ગુજરાત",
+      "joiner": " અને "
+    }
+  },
+  "familyRoster": {
+    "en": [
+      {
+        "title": "Li. Snehadhin",
+        "blocks": [
+          {
+            "lead": "Late Naranbhai Gandabhai Karetiya",
+            "cols": [
+              "Shri Parshotambhai Naranbhai Karetiya",
+              "Shri Ghanshyambhai Jerambhai Karetiya",
+              "Shri Jerambhai Naranbhai Karetiya",
+              "Shri Maganbhai Bachubhai Karetiya",
+              "Shri Bharatbhai Parshotambhai Karetiya",
+              "Shri Bhikhabhai Bholabhai Karetiya",
+              "Shri Arvindbhai Parshotambhai Karetiya",
+              "Shri Babubhai Amarshibhai Karetiya",
+              "Shri Pravinbhai Jerambhai Karetiya",
+              "Shri Kishorbhai Laljibhai Karetiya"
+            ]
+          },
+          {
+            "lead": "Late Rakhmaiben Naranbhai Karetiya",
+            "cols": [
+              "A.Sau. Kasturben Parshotambhai Karetiya",
+              "A.Sau. Shantaben Jerambhai Karetiya"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Swagatotsuk",
+        "blocks": [
+          {
+            "cols": [
+              "Shri Hardikbhai Pravinbhai Karetiya",
+              "Shri Hevinbhai Ravjibhai Karetiya",
+              "Shri Jaydipbhai Pravinbhai Karetiya",
+              "Shri Vaibhavbhai Arvindbhai Karetiya",
+              "Shri Gautambhai Bharatbhai Karetiya",
+              "Shri Chintanbhai Ravjibhai Karetiya"
+            ],
+            "trail": "Shri Dev Hardikbhai Karetiya"
+          }
+        ]
+      },
+      {
+        "title": "Mosal Paksh",
+        "blocks": [
+          {
+            "lines": [
+              "Shri Pankajbhai Manjibhai Desai – Nana Ankadiya",
+              "Shri Sanjaybhai Manjibhai Desai – Nana Ankadiya"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bendi",
+        "blocks": [
+          {
+            "lines": [
+              "A.Sau. Priyaben Nikunjkumar Bhungani"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bhanej Paksh",
+        "blocks": [
+          {
+            "cols": [
+              "Shri Anantaben Savankumar Adroja – Matirala",
+              "Shri Tusharbhai Ashokbhai Rachhadiya – Valardi",
+              "Shri Chiragbhai Rameshbhai Ambliyala – Matirala",
+              "Shri Mitbhai Nileshbhai Gol – Derdi Kumbhaji"
+            ]
+          }
+        ]
+      }
+    ],
+    "gu": [
+      {
+        "title": "લી. સ્નેહાધિન",
+        "blocks": [
+          {
+            "lead": "સ્વ. નારણભાઈ ગાંડાભાઈ કારેટીયા",
+            "cols": [
+              "શ્રી પરશોતમભાઈ નારણભાઈ કારેટીયા",
+              "શ્રી ઘનશ્યામભાઈ જેરામભાઈ કારેટીયા",
+              "શ્રી જેરામભાઈ નારણભાઈ કારેટીયા",
+              "શ્રી મગનભાઈ બચુભાઈ કારેટીયા",
+              "શ્રી ભરતભાઈ પરશોતમભાઈ કારેટીયા",
+              "શ્રી ભીખાભાઈ ભોળાભાઈ કારેટીયા",
+              "શ્રી અરવિંદભાઈ પરશોતમભાઈ કારેટીયા",
+              "શ્રી બાબુભાઈ અમરશીભાઈ કારેટીયા",
+              "શ્રી પ્રવિણભાઈ જેરામભાઈ કારેટીયા",
+              "શ્રી કિશોરભાઈ લાલજીભાઈ કારેટીયા"
+            ]
+          },
+          {
+            "lead": "સ્વ. રખમાઈબેન નારણભાઈ કારેટીયા",
+            "cols": [
+              "અ.સૌ. કસ્તુરબેન પરશોતમભાઈ કારેટીયા",
+              "અ.સૌ. શાંતાબેન જેરામભાઈ કારેટીયા"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "સ્વાગતોત્સુક",
+        "blocks": [
+          {
+            "cols": [
+              "શ્રી હાર્દિકભાઈ પ્રવિણભાઈ કારેટીયા",
+              "શ્રી હેવિનભાઈ રવજીભાઈ કારેટીયા",
+              "શ્રી જયદીપભાઈ પ્રવિણભાઈ કારેટીયા",
+              "શ્રી વૈભવભાઈ અરવિંદભાઈ કારેટીયા",
+              "શ્રી ગૌતમભાઈ ભરતભાઈ કારેટીયા",
+              "શ્રી ચિંતનભાઈ રવજીભાઈ કારેટીયા"
+            ],
+            "trail": "શ્રી દેવ હાર્દિકભાઈ કારેટીયા"
+          }
+        ]
+      },
+      {
+        "title": "મોસાળ પક્ષ",
+        "blocks": [
+          {
+            "lines": [
+              "શ્રી પંકજભાઈ મનજીભાઈ દેસાઈ - નાના આંકડીયા",
+              "શ્રી સંજયભાઈ મનજીભાઈ દેસાઈ - નાના આંકડીયા"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "બેનડી",
+        "blocks": [
+          {
+            "lines": [
+              "અ.સૌ. પ્રિયાબેન નિકુંજકુમાર ભુંગાણી"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "ભાણેજ પક્ષ",
+        "blocks": [
+          {
+            "cols": [
+              "શ્રી અનંતાબેન સાવનકુમાર આદ્રોજા - મતીરાળા",
+              "શ્રી તુષારભાઈ અશોકભાઈ રાછડીયા - વલારડી",
+              "શ્રી ચિરાગભાઈ રમેશભાઈ આંબલીયાળા-મતીરાળા",
+              "શ્રી મિતભાઈ નિલેશભાઈ ગોળ - દેરડી કુંભાજી"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sections": {
+    "intro": true,
+    "hero": true,
+    "countdown": false,
+    "story": true,
+    "celebration": true,
+    "schedule": true,
+    "wardrobe": false,
+    "families": true,
+    "venues": true,
+    "rsvp": false,
+    "footer": true
+  },
+  "features": {
+    "autoScroll": true,
+    "music": true,
+    "languageSwitch": true
+  }
+}

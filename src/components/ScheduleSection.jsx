@@ -1,0 +1,226 @@
+import React, { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { useWedding } from '../context/WeddingContext';
+import {
+  parseUtcDate,
+  formatEventDate,
+  formatEventTimeRange,
+  getEventLabel,
+} from '../utils/dateUtils';
+
+function HeartIcon({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+    </svg>
+  );
+}
+
+function BeatingHeart({ className, heartClassName }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const styles = getComputedStyle(document.documentElement);
+    const primary = `hsl(${styles.getPropertyValue('--primary').trim()})`;
+    const rose = `hsl(${styles.getPropertyValue('--rose-beat').trim()})`;
+
+    let ready = true;
+    let lastDelta = null;
+    let rafId = 0;
+
+    const pulse = () => {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.animate(
+        [
+          { transform: 'scale(1)', color: primary },
+          { transform: 'scale(1.35)', color: rose, offset: 0.4 },
+          { transform: 'scale(1)', color: primary },
+        ],
+        { duration: 750, easing: 'ease-out' }
+      );
+    };
+
+    const check = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const delta = rect.top + rect.height / 2 - window.innerHeight / 2;
+      const crossed =
+        lastDelta !== null &&
+        ((lastDelta > 0 && delta <= 0) || (lastDelta < 0 && delta >= 0));
+      lastDelta = delta;
+
+      if (Math.abs(delta) < 20 || crossed) {
+        if (ready) {
+          ready = false;
+          pulse();
+        }
+      } else if (Math.abs(delta) > 80) {
+        ready = true;
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(check);
+    };
+
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    window.addEventListener('touchmove', onScroll, { passive: true });
+    return () => {
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      window.removeEventListener('touchmove', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className={`heart-beat ${className ?? ''}`}>
+      <HeartIcon className={heartClassName} />
+    </div>
+  );
+}
+
+export function ScheduleSection() {
+  const { t, language, data } = useWedding();
+  const timelineRef = useRef(null);
+  const heartRef = useRef(null);
+
+  const days = [-2, -1, 0, 1, 2].map((offset) =>
+    parseUtcDate(data.date, offset).getUTCDate()
+  );
+  const highlightDay = parseUtcDate(data.date).getUTCDate();
+
+  useEffect(() => {
+    let rafId = 0;
+    const updateHeart = () => {
+      rafId = 0;
+      const line = timelineRef.current?.querySelector('.hindu-timeline-line');
+      if (!line || !heartRef.current) return;
+      const rect = line.getBoundingClientRect();
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const offset = reduced
+        ? 0
+        : Math.max(0, Math.min(rect.height, window.innerHeight * 0.5 - rect.top));
+      heartRef.current.style.top = `${line.offsetTop + offset}px`;
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateHeart);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const ro = new ResizeObserver(schedule);
+    if (timelineRef.current) ro.observe(timelineRef.current);
+    updateHeart();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  return (
+    <section
+      id="celebrations"
+      className="relative pt-[72px] pb-12 md:pt-[96px] md:pb-16 px-6 overflow-hidden"
+    >
+      <motion.div
+        className="text-center mb-10"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
+        <h2 className="font-display text-5xl md:text-7xl text-foreground mb-2">
+          {t('program.sectionTitle')}
+        </h2>
+        <p className="font-body text-sm tracking-[0.25em] uppercase text-foreground/50 mb-1">
+          {t('program.sectionSubtitle')}
+        </p>
+        <p className="font-body text-[15px] md:text-base leading-relaxed tracking-wide text-foreground/60 italic max-w-[300px] mx-auto mt-4">
+          {t('program.sectionIntro')}
+        </p>
+      </motion.div>
+
+      <div className="flex items-center justify-center gap-4 md:gap-6 mb-6">
+        {days.map((d) =>
+          d === highlightDay ? (
+            <div
+              key={d}
+              className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16 -mx-1"
+            >
+              <BeatingHeart
+                className="absolute inset-0"
+                heartClassName="absolute inset-0 translate-y-[2px] w-full h-full"
+              />
+              <span className="relative font-display text-xl md:text-2xl text-primary-foreground pt-1">
+                {d}
+              </span>
+            </div>
+          ) : (
+            <span key={d} className="font-display text-xl md:text-2xl text-foreground/70">
+              {d}
+            </span>
+          )
+        )}
+      </div>
+
+      <div className="hindu-timeline" ref={timelineRef}>
+        <div className="hindu-timeline-line" aria-hidden="true" />
+        <div ref={heartRef} className="timeline-scroll-heart" aria-hidden="true">
+          <HeartIcon className="w-full h-full" />
+        </div>
+
+        {data.events.map((ev, idx) => (
+          <motion.div
+            key={ev.id}
+            className={
+              idx % 2 === 0
+                ? 'hindu-timeline-row'
+                : 'hindu-timeline-row hindu-timeline-reverse'
+            }
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.1 + idx * 0.06 }}
+          >
+            <div className="hindu-timeline-copy font-body">
+              <h3 className="hindu-timeline-name font-display">
+                {getEventLabel(ev, language)}
+              </h3>
+              <div className="hindu-timeline-date">
+                <span>{formatEventDate(ev, data.date, language)}</span>
+                <span>{formatEventTimeRange(ev, language)}</span>
+              </div>
+            </div>
+
+            <img
+              src={ev.image}
+              alt=""
+              aria-hidden="true"
+              width={112}
+              height={112}
+              loading="lazy"
+              className="hindu-timeline-art"
+            />
+          </motion.div>
+        ))}
+      </div>
+
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mt-10 mx-auto max-w-[340px] border-y border-[#174967]/20 py-3 px-4 text-center font-body text-sm md:text-base italic tracking-wide text-[#174967]"
+      >
+        {t('program.note')}
+      </motion.p>
+    </section>
+  );
+}
