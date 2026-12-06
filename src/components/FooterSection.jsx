@@ -106,26 +106,38 @@ export function FooterSection({ name1, name2 }) {
       >
         <div className="w-[115%] -ml-[7.5%] md:w-full md:ml-0">
           <div className="relative mx-auto md:max-w-[860px]">
+            <div
+              aria-hidden="true"
+              className="absolute left-[19.5%] right-[19.5%] top-[10.5%] bottom-[17%] overflow-hidden pointer-events-none select-none z-0"
+            >
+              <img
+                src="./vrindavan/art/closing-couple-bg.jpg"
+                alt=""
+                className="w-full h-full object-cover object-bottom"
+                draggable={false}
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#fff5df]/20 via-transparent to-[#2e1e0a]/10 shadow-[inset_0_0_32px_rgba(64,42,14,0.24)]" />
+            </div>
             <img
               src="./vrindavan/art/closing-without-bell-v3.webp"
               width={1024}
               height={1536}
               alt=""
               aria-hidden="true"
-              className="w-full h-auto pointer-events-none select-none"
+              className="relative z-10 w-full h-auto pointer-events-none select-none brightness-[0.94] contrast-[0.97] saturate-[0.86]"
             />
             <TempleBell />
-            <div className="absolute left-[28%] right-[28%] top-[46%] -translate-y-1/2 flex flex-col items-center text-center pointer-events-none">
-              <p className="font-display text-[31px] md:text-[43px] text-foreground leading-none whitespace-nowrap">
+            <div className="footer-couple-text absolute z-20 left-[26%] right-[26%] top-[34.5%] md:top-[35%] -translate-y-1/2 flex flex-col items-center text-center pointer-events-none">
+              <p className="font-display text-[29px] md:text-[43px] text-foreground leading-none whitespace-nowrap drop-shadow-[0_1px_10px_rgba(255,250,240,0.9)]">
                 {name1}
               </p>
-              <p className="font-display text-[17px] md:text-[21px] text-foreground/50 italic leading-none my-[4px] md:my-[6px]">
+              <p className="font-display text-[16px] md:text-[21px] text-foreground/65 italic leading-none my-[3px] md:my-[6px] drop-shadow-[0_1px_8px_rgba(255,250,240,0.9)]">
                 {data.ampersand}
               </p>
-              <p className="font-display text-[31px] md:text-[43px] text-foreground leading-none whitespace-nowrap">
+              <p className="font-display text-[29px] md:text-[43px] text-foreground leading-none whitespace-nowrap drop-shadow-[0_1px_10px_rgba(255,250,240,0.9)]">
                 {name2}
               </p>
-              <p className="text-[13px] md:text-[16px] text-foreground/70 font-body tracking-wide mt-4 md:mt-5 whitespace-nowrap">
+              <p className="text-[12px] md:text-[16px] text-foreground/80 font-body tracking-wide mt-2.5 md:mt-4 whitespace-nowrap drop-shadow-[0_1px_8px_rgba(255,250,240,0.9)]">
                 {weddingDay}
               </p>
             </div>

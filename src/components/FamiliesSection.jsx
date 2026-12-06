@@ -22,6 +22,7 @@ const FALLING_ITEMS = [
 export function FamiliesSection() {
   const { t, language, data } = useWedding();
   const roster = data.familyRoster?.[language] || data.familyRoster?.en || [];
+  const isEn = language === 'en';
 
   return (
     <section id="families" className="families-section px-6 overflow-hidden">
@@ -55,17 +56,20 @@ export function FamiliesSection() {
               </div>
 
               {/* Family content growing smoothly inside the gold rails */}
-              <div className="relative z-10 flex flex-col items-center text-center px-[20.5%] pt-[28vw] pb-[22vw] md:pt-[132px] md:pb-[104px]">
+              <div
+                className={`relative z-10 flex flex-col items-center text-center pt-[28vw] pb-[22vw] md:pt-[132px] md:pb-[104px] ${
+                  isEn ? 'px-[19.5%]' : 'px-[20.5%]'
+                }`}
+              >
                 <p className="font-body text-[10px] md:text-sm text-background/80 tracking-[0.24em] uppercase">
                   {t('dress.cruiseDate')}
                 </p>
 
                 <h3
-                  className={`title-on-olive font-display text-background leading-[1.15] mt-2 whitespace-nowrap ${
-                    language === 'gu'
+                  className={`title-on-olive font-display text-background leading-[1.15] mt-2 whitespace-nowrap ${language === 'gu'
                       ? 'text-[22px] sm:text-[25px] md:text-[30px]'
                       : 'text-[28px] sm:text-[32px] md:text-[40px]'
-                  }`}
+                    }`}
                 >
                   {t('dress.cruiseTitle')} {t('dress.cruiseTitle2')}
                 </h3>
@@ -79,9 +83,8 @@ export function FamiliesSection() {
                 </p>
 
                 <p
-                  className={`font-body text-[12.5px] ${
-                    language === 'gu' || language === 'hi' ? 'md:text-[15px]' : 'md:text-[16px]'
-                  } text-background/75 mt-3 leading-snug max-w-[230px] md:max-w-[270px] mx-auto`}
+                  className={`font-body text-[12.5px] ${language === 'gu' || language === 'hi' ? 'md:text-[15px]' : 'md:text-[16px]'
+                    } text-background/75 mt-3 leading-snug max-w-[230px] md:max-w-[270px] mx-auto`}
                 >
                   {t('dress.cruiseNote')}
                 </p>
@@ -101,15 +104,27 @@ export function FamiliesSection() {
                         {group.blocks.map((block, bIdx) => (
                           <div key={bIdx} className="space-y-1 pt-0.5">
                             {block.lead && (
-                              <p className="font-body text-[10.5px] md:text-[12px] text-[#fffaf0] font-medium">
+                              <p
+                                className={`font-body text-[#fffaf0] font-medium ${
+                                  isEn
+                                    ? 'text-[10px] md:text-[11.5px] whitespace-nowrap'
+                                    : 'text-[10.5px] md:text-[12px]'
+                                }`}
+                              >
                                 {block.lead}
                               </p>
                             )}
 
                             {block.cols && (
-                              <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[10px] md:text-[11.5px] leading-[1.4] text-[#fffaf0]/90 font-body">
+                              <div
+                                className={`grid grid-cols-2 leading-[1.4] text-[#fffaf0]/90 font-body ${
+                                  isEn
+                                    ? 'gap-x-1.5 md:gap-x-2 gap-y-1 text-[clamp(7.2px,2.18vw,9.4px)] md:text-[9.6px]'
+                                    : 'gap-x-3 gap-y-1 text-[10px] md:text-[11.5px]'
+                                }`}
+                              >
                                 {block.cols.map((person, pIdx) => (
-                                  <span key={pIdx} className="block">
+                                  <span key={pIdx} className={`block ${isEn ? 'whitespace-nowrap' : ''}`}>
                                     {person}
                                   </span>
                                 ))}
@@ -117,15 +132,27 @@ export function FamiliesSection() {
                             )}
 
                             {block.lines && (
-                              <div className="space-y-0.5 text-[10px] md:text-[11.5px] leading-[1.42] text-[#fffaf0]/90 font-body">
+                              <div
+                                className={`space-y-0.5 leading-[1.42] text-[#fffaf0]/90 font-body ${
+                                  isEn ? 'text-[9.5px] md:text-[11px]' : 'text-[10px] md:text-[11.5px]'
+                                }`}
+                              >
                                 {block.lines.map((line, lIdx) => (
-                                  <p key={lIdx}>{line}</p>
+                                  <p key={lIdx} className={isEn ? 'whitespace-nowrap' : ''}>
+                                    {line}
+                                  </p>
                                 ))}
                               </div>
                             )}
 
                             {block.trail && (
-                              <p className="font-body text-[10px] md:text-[11.5px] leading-[1.4] text-[#fffaf0]/90 pt-0.5">
+                              <p
+                                className={`font-body leading-[1.4] text-[#fffaf0]/90 pt-0.5 ${
+                                  isEn
+                                    ? 'text-[9.5px] md:text-[11px] whitespace-nowrap'
+                                    : 'text-[10px] md:text-[11.5px]'
+                                }`}
+                              >
                                 {block.trail}
                               </p>
                             )}

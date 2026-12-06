@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useWedding } from '../context/WeddingContext';
-import { formatEventTime, getGoogleMapsUrl } from '../utils/dateUtils';
+import { formatEventTime } from '../utils/dateUtils';
 
 export function CelebrationSection() {
   const { t, language, data } = useWedding();
@@ -72,14 +72,31 @@ export function CelebrationSection() {
                 </p>
               </div>
 
-              <a
-                href={getGoogleMapsUrl(data.venue)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fresco-celebration-map inline-block border border-background/70 px-6 py-3 font-body text-[11px] uppercase tracking-[0.24em] text-background transition-colors duration-300 hover:bg-background hover:text-olive md:px-8"
-              >
-                {t('events.openMaps')}
-              </a>
+              <div className="fresco-celebration-map mx-auto max-w-[340px] border-t border-background/25 pt-4 text-center font-body text-background/85">
+                <p className="text-[11px] md:text-xs uppercase tracking-[0.2em] text-[#f5e4ad]">
+                  {t('events.inviteeLabel')}
+                </p>
+                <p className="mt-1.5 text-[11px] md:text-[13px] leading-relaxed tracking-wide">
+                  {t('events.inviteeAddress1')}
+                  <br />
+                  {t('events.inviteeAddress2')}
+                </p>
+                <p className="mt-1 text-[11.5px] md:text-[13.5px] tracking-[0.12em] text-background">
+                  <a
+                    href="tel:+919898214642"
+                    className="hover:underline underline-offset-2"
+                  >
+                    9898214642
+                  </a>
+                  {' / '}
+                  <a
+                    href="tel:+919712715650"
+                    className="hover:underline underline-offset-2"
+                  >
+                    9712715650
+                  </a>
+                </p>
+              </div>
             </motion.div>
           </div>
         </section>

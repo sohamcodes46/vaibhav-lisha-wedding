@@ -65,9 +65,12 @@
       "events.weddingName2": "{venueCity}, {venueRegion}",
       "events.weddingDate": "{weddingFull}",
       "events.weddingDetail": "Join our families for the wedding rituals, blessings and varmala, followed by an evening of celebration.",
+      "events.inviteeLabel": "Invitee Address :",
+      "events.inviteeAddress1": "A-201 Aqua Appartments, Nr. Arjun Party Plot,",
+      "events.inviteeAddress2": "2nd Ring Rd., Mota Mauva, Rajkot . 360005",
       "program.sectionTitle": "Our Celebrations",
       "program.sectionSubtitle": "{venueCity} · India Standard Time",
-      "program.sectionIntro": "Two days of colour, music and celebration with the people we love.",
+      "program.sectionIntro": "Moments of colour, music and celebration with the people we love.",
       "program.note": "Note : Chandla pratha ane Gift bandh",
       "dress.cruiseTitle": "With Our",
       "dress.cruiseTitle2": "Families",
@@ -112,9 +115,12 @@
       "events.weddingName2": "{venueCity}, {venueRegion}",
       "events.weddingDate": "{weddingFull}",
       "events.weddingDetail": "લગ્નની વિધિઓ, આશીર્વાદ અને વરમાળામાં અમારા પરિવારો સાથે જોડાઓ, અને ત્યારબાદ આનંદમય ઉજવણીમાં સહભાગી થાઓ.",
+      "events.inviteeLabel": "નિમંત્રકનું સરનામું :",
+      "events.inviteeAddress1": "A-201 એક્વા એપાર્ટમેન્ટ્સ, અર્જુન પાર્ટી પ્લોટ પાસે,",
+      "events.inviteeAddress2": "2 રીંગ રોડ, મોટા મૌવા, રાજકોટ . ૩૬૦૦૦૫",
       "program.sectionTitle": "અમારા પ્રસંગો",
       "program.sectionSubtitle": "{venueCity} · ભારતીય સમય અનુસાર",
-      "program.sectionIntro": "અમારા પ્રિયજનો સાથે રંગ, સંગીત અને ખુશીઓના બે સુંદર દિવસો.",
+      "program.sectionIntro": "અમારા પ્રિયજનો સાથે રંગ, સંગીત અને ખુશીઓની યાદગાર ઉજવણી.",
       "program.note": "નોંધ : ચાંદલા પ્રથા અને ગિફ્ટ બંધ",
       "dress.cruiseTitle": "અમારા પરિવાર",
       "dress.cruiseTitle2": "સાથે",
@@ -123,7 +129,7 @@
       "dress.cruisePlace2": "{venueCity}, {venueRegion}",
       "dress.cruiseNote": "વડીલોના આશીર્વાદ સાથે અમે આ ખુશી આપ સૌની સાથે ઉજવવા ઇચ્છીએ છીએ.",
       "footer.madeBy": "સ્નેહપૂર્વક નિમંત્રણ",
-      "hero.inviteLine1": "અમે આપને સપરિવાર",
+      "hero.inviteLine1": "અમે આપને",
       "hero.inviteLine2": "અમારા લગ્નમાં ભાવભીનું આમંત્રણ પાઠવીએ છીએ",
       "hero.scroll": "નીચે જાઓ",
       "music.play": "સંગીત શરૂ કરો",
@@ -163,7 +169,10 @@
       "address": "Shree Dhara Lawns, 2nd Ring Rd, opp. Goldwings Cinema, near Satadhar Petroleum, Munjka, Rajkot, Gujarat 360005",
       "mapQuery": "Shree Dhara Lawns, Munjka, Rajkot",
       "mapUrl": "https://maps.app.goo.gl/TZjThraLTcUMaM4J8?g_st=iw",
-      "coordinates": [22.28773, 70.73975]
+      "coordinates": [
+        22.2951582,
+        70.7286275
+      ]
     },
     {
       "id": "carnival",
@@ -177,7 +186,10 @@
       "address": "Shree Dhara Lawns, 2nd Ring Rd, opp. Goldwings Cinema, near Satadhar Petroleum, Munjka, Rajkot, Gujarat 360005",
       "mapQuery": "Shree Dhara Lawns, Munjka, Rajkot",
       "mapUrl": "https://maps.app.goo.gl/TZjThraLTcUMaM4J8?g_st=iw",
-      "coordinates": [22.28773, 70.73975]
+      "coordinates": [
+        22.2951582,
+        70.7286275
+      ]
     },
     {
       "id": "bollywood-night",
@@ -191,7 +203,10 @@
       "address": "Shree Dhara Lawns, 2nd Ring Rd, opp. Goldwings Cinema, near Satadhar Petroleum, Munjka, Rajkot, Gujarat 360005",
       "mapQuery": "Shree Dhara Lawns, Munjka, Rajkot",
       "mapUrl": "https://maps.app.goo.gl/TZjThraLTcUMaM4J8?g_st=iw",
-      "coordinates": [22.28773, 70.73975]
+      "coordinates": [
+        22.2951582,
+        70.7286275
+      ]
     },
     {
       "id": "vagadiye-navanu",
@@ -205,7 +220,10 @@
       "address": "Ram Vatika Party Lawns, 2nd 150 Feet Ring Road, Rajkot, Gujarat 360005",
       "mapQuery": "Ram Vatika Party Lawns, Rajkot",
       "mapUrl": "https://maps.app.goo.gl/JJnVxx8QMFUtxRi78?g_st=iw",
-      "coordinates": [22.26586, 70.77560]
+      "coordinates": [
+        22.2414658,
+        70.7572117
+      ]
     },
     {
       "id": "var-ghodo",
@@ -213,14 +231,16 @@
       "labelGu": "વરઘોડો",
       "dayOffset": 0,
       "time": "15:45",
-      "endTime": "16:45",
       "image": "/vrindavan/assets/hindu-sangeet.webp",
       "venue": "Ram Vatika Party Lawns",
       "venueGu": "રામ વાટિકા પાર્ટી લોન્સ",
       "address": "Ram Vatika Party Lawns, 2nd 150 Feet Ring Road, Rajkot, Gujarat 360005",
       "mapQuery": "Ram Vatika Party Lawns, Rajkot",
       "mapUrl": "https://maps.app.goo.gl/JJnVxx8QMFUtxRi78?g_st=iw",
-      "coordinates": [22.26586, 70.77560]
+      "coordinates": [
+        22.2414658,
+        70.7572117
+      ]
     },
     {
       "id": "varmala",
@@ -228,14 +248,16 @@
       "labelGu": "વરમાળા",
       "dayOffset": 0,
       "time": "17:00",
-      "endTime": "17:45",
       "image": "/vrindavan/assets/hindu-reception.webp",
       "venue": "Ram Vatika Party Lawns",
       "venueGu": "રામ વાટિકા પાર્ટી લોન્સ",
       "address": "Ram Vatika Party Lawns, 2nd 150 Feet Ring Road, Rajkot, Gujarat 360005",
       "mapQuery": "Ram Vatika Party Lawns, Rajkot",
       "mapUrl": "https://maps.app.goo.gl/JJnVxx8QMFUtxRi78?g_st=iw",
-      "coordinates": [22.26586, 70.77560]
+      "coordinates": [
+        22.2414658,
+        70.7572117
+      ]
     }
   ],
   "localized": {
@@ -260,25 +282,25 @@
         "title": "Li. Snehadhin",
         "blocks": [
           {
-            "lead": "Late Naranbhai Gandabhai Karetiya",
+            "lead": "Late Narayanbhai Gandabhai Karetiya",
             "cols": [
-              "Shri Parshotambhai Naranbhai Karetiya",
-              "Shri Ghanshyambhai Jerambhai Karetiya",
-              "Shri Jerambhai Naranbhai Karetiya",
-              "Shri Maganbhai Bachubhai Karetiya",
-              "Shri Bharatbhai Parshotambhai Karetiya",
-              "Shri Bhikhabhai Bholabhai Karetiya",
-              "Shri Arvindbhai Parshotambhai Karetiya",
-              "Shri Babubhai Amarshibhai Karetiya",
-              "Shri Pravinbhai Jerambhai Karetiya",
-              "Shri Kishorbhai Laljibhai Karetiya"
+              "Shree Parshotambhai Narayanbhai Karetiya",
+              "Shree Ghanshyambhai Jayrambhai Karetiya",
+              "Shree Jayrambhai Narayanbhai Karetiya",
+              "Shree Maganbhai Bachubhai Karetiya",
+              "Shree Bharatbhai Parshotambhai Karetiya",
+              "Shree Bhikhabhai Bholabhai Karetiya",
+              "Shree Kantibhai Parshotambhai Karetiya",
+              "Shree Babubhai Amarshibhai Karetiya",
+              "Shree Pravinbhai Jayrambhai Karetiya",
+              "Shree Kishorbhai Laljibhai Karetiya"
             ]
           },
           {
-            "lead": "Late Rakhmaiben Naranbhai Karetiya",
+            "lead": "Late Rakhmaiben Narayanbhai Karetiya",
             "cols": [
               "A.Sau. Kasturben Parshotambhai Karetiya",
-              "A.Sau. Shantaben Jerambhai Karetiya"
+              "A.Sau. Shantaben Jayrambhai Karetiya"
             ]
           }
         ]
@@ -288,14 +310,14 @@
         "blocks": [
           {
             "cols": [
-              "Shri Hardikbhai Pravinbhai Karetiya",
-              "Shri Hevinbhai Ravjibhai Karetiya",
-              "Shri Jaydipbhai Pravinbhai Karetiya",
-              "Shri Vaibhavbhai Arvindbhai Karetiya",
-              "Shri Gautambhai Bharatbhai Karetiya",
-              "Shri Chintanbhai Ravjibhai Karetiya"
+              "Shree Hardikbhai Pravinbhai Karetiya",
+              "Shree Hevinbhai Ravjibhai Karetiya",
+              "Shree Jaydeepbhai Pravinbhai Karetiya",
+              "Shree Krunalbhai Kantibhai Karetiya",
+              "Shree Gautambhai Bharatbhai Karetiya",
+              "Shree Chintanbhai Ravjibhai Karetiya"
             ],
-            "trail": "Shri Dev Hardikbhai Karetiya"
+            "trail": "Shree Dev Hardikbhai Karetiya"
           }
         ]
       },
@@ -303,19 +325,22 @@
         "title": "Mosal Paksh",
         "blocks": [
           {
-            "lines": [
-              "Shri Pankajbhai Manjibhai Desai – Nana Ankadiya",
-              "Shri Sanjaybhai Manjibhai Desai – Nana Ankadiya"
+            "cols": [
+              "Shree Prafulbhai Laljibhai Shekhaliya",
+              "Shree Rakeshbhai Bhaylalbhai Shekhaliya",
+              "Shree Jigneshbhai Bhaylalbhai Shekhaliya",
+              "Shree Kaushikkumar Bhupatbhai Shekhaliya"
             ]
           }
         ]
       },
       {
-        "title": "Bendi",
+        "title": "Sisters",
         "blocks": [
           {
             "lines": [
-              "A.Sau. Priyaben Nikunjkumar Bhungani"
+              "A.Sau. Priyaben Nikunjkumar Bhungani",
+              "A.Sau. Umiben Savankumar Adroja"
             ]
           }
         ]
@@ -325,11 +350,12 @@
         "blocks": [
           {
             "cols": [
-              "Shri Anantaben Savankumar Adroja – Matirala",
-              "Shri Tusharbhai Ashokbhai Rachhadiya – Valardi",
-              "Shri Chiragbhai Rameshbhai Ambliyala – Matirala",
-              "Shri Mitbhai Nileshbhai Gol – Derdi Kumbhaji"
-            ]
+              "Shree Anantaben Savankumar Adroja",
+              "Shree Tusharbhai Ashokbhai Rachhadiya",
+              "Shree Chiragbhai Rameshbhai Ambaliyala",
+              "Shree Meetbhai Nileshbhai Gol"
+            ],
+            "trail": "Shree Heevaben Nikunjkumar Bhungani"
           }
         ]
       }
@@ -347,7 +373,7 @@
               "શ્રી મગનભાઈ બચુભાઈ કારેટીયા",
               "શ્રી ભરતભાઈ પરશોતમભાઈ કારેટીયા",
               "શ્રી ભીખાભાઈ ભોળાભાઈ કારેટીયા",
-              "શ્રી અરવિંદભાઈ પરશોતમભાઈ કારેટીયા",
+              "શ્રી કાંતિભાઈ પરશોતમભાઈ કારેટીયા",
               "શ્રી બાબુભાઈ અમરશીભાઈ કારેટીયા",
               "શ્રી પ્રવિણભાઈ જેરામભાઈ કારેટીયા",
               "શ્રી કિશોરભાઈ લાલજીભાઈ કારેટીયા"
@@ -370,7 +396,7 @@
               "શ્રી હાર્દિકભાઈ પ્રવિણભાઈ કારેટીયા",
               "શ્રી હેવિનભાઈ રવજીભાઈ કારેટીયા",
               "શ્રી જયદીપભાઈ પ્રવિણભાઈ કારેટીયા",
-              "શ્રી વૈભવભાઈ અરવિંદભાઈ કારેટીયા",
+              "શ્રી કૃણાલભાઈ કાંતિભાઈ કારેટીયા",
               "શ્રી ગૌતમભાઈ ભરતભાઈ કારેટીયા",
               "શ્રી ચિંતનભાઈ રવજીભાઈ કારેટીયા"
             ],
@@ -382,9 +408,11 @@
         "title": "મોસાળ પક્ષ",
         "blocks": [
           {
-            "lines": [
-              "શ્રી પંકજભાઈ મનજીભાઈ દેસાઈ - નાના આંકડીયા",
-              "શ્રી સંજયભાઈ મનજીભાઈ દેસાઈ - નાના આંકડીયા"
+            "cols": [
+              "શ્રી પ્રફુલભાઈ લાલજીભાઈ શેખલીયા",
+              "શ્રી રાકેશભાઈ ભાયલાલભાઈ શેખલીયા",
+              "શ્રી જીજ્ઞેશભાઈ ભાયલાલભાઈ શેખલીયા",
+              "શ્રી કૌશિકકુમાર ભૂપતભાઈ શેખલીયા"
             ]
           }
         ]
@@ -394,7 +422,8 @@
         "blocks": [
           {
             "lines": [
-              "અ.સૌ. પ્રિયાબેન નિકુંજકુમાર ભુંગાણી"
+              "અ.સૌ. પ્રિયાબેન નિકુંજકુમાર ભુંગાણી",
+              "અ.સૌ. ઉમીબેન સાવનકુમાર આદ્રોજા"
             ]
           }
         ]
@@ -404,11 +433,12 @@
         "blocks": [
           {
             "cols": [
-              "શ્રી અનંતાબેન સાવનકુમાર આદ્રોજા - મતીરાળા",
-              "શ્રી તુષારભાઈ અશોકભાઈ રાછડીયા - વલારડી",
-              "શ્રી ચિરાગભાઈ રમેશભાઈ આંબલીયાળા-મતીરાળા",
-              "શ્રી મિતભાઈ નિલેશભાઈ ગોળ - દેરડી કુંભાજી"
-            ]
+              "શ્રી અનંતાબેન સાવનકુમાર આદ્રોજા",
+              "શ્રી તુષારભાઈ અશોકભાઈ રાછડીયા",
+              "શ્રી ચિરાગભાઈ રમેશભાઈ આંબલીયાળા",
+              "શ્રી મિતભાઈ નિલેશભાઈ ગોળ"
+            ],
+            "trail": "શ્રી હીવાબેન નિકુંજકુમાર ભુંગાણી"
           }
         ]
       }

@@ -61,7 +61,7 @@ export function StorySection({ name1, name2 }) {
         </motion.div>
       </div>
 
-      <div className="max-w-xl md:max-w-2xl mx-auto text-center">
+      <div className="relative z-10 max-w-xl md:max-w-2xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -104,6 +104,39 @@ export function StorySection({ name1, name2 }) {
             {name2}
           </span>
         </motion.div>
+      </div>
+
+      {/* Left (Bride) & Right (Groom) illustrated characters resting at the bottom white space */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] max-w-5xl mx-auto flex items-end justify-between px-1.5 sm:px-5 md:px-8 lg:px-12 pb-1 md:pb-2"
+      >
+        <motion.img
+          src="./vrindavan/art/story-bride.webp"
+          width={552}
+          height={965}
+          alt=""
+          loading="lazy"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="h-[248px] sm:h-[304px] md:h-[376px] lg:h-[472px] w-auto select-none"
+          draggable={false}
+        />
+        <motion.img
+          src="./vrindavan/art/story-groom.webp"
+          width={317}
+          height={964}
+          alt=""
+          loading="lazy"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.25 }}
+          className="h-[248px] sm:h-[304px] md:h-[376px] lg:h-[472px] w-auto mr-1 sm:mr-2 md:mr-4 select-none"
+          draggable={false}
+        />
       </div>
     </section>
   );

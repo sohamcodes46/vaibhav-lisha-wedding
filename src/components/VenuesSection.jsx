@@ -15,6 +15,7 @@ const PEACOCK_PIN_URL = './vrindavan/art/peacock-map-pin-v5.webp';
 function VenueLeafletMap({ events, selectedId, onSelect, language }) {
   const { t } = useWedding();
   const mapElRef = useRef(null);
+  const mapInstanceRef = useRef(null);
   const markersRef = useRef(new Map());
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
@@ -41,6 +42,7 @@ function VenueLeafletMap({ events, selectedId, onSelect, language }) {
       attributionControl: true,
       zoomControl: false,
     });
+    mapInstanceRef.current = map;
 
     L.control
       .zoom({
@@ -55,15 +57,24 @@ function VenueLeafletMap({ events, selectedId, onSelect, language }) {
       maxZoom: 19,
     }).addTo(map);
 
+    // Group events by unique venue coordinate so pins don't stack directly on top of one another
+    const venueGroups = new Map();
+    events.forEach((ev) => {
+      const key = ev.coordinates.join(',');
+      if (!venueGroups.has(key)) venueGroups.set(key, []);
+      venueGroups.get(key).push(ev);
+    });
+
     const bounds = L.latLngBounds(events.map((e) => e.coordinates));
     const fit = () => {
       map.invalidateSize();
-      map.fitBounds(bounds, { padding: [36, 46], maxZoom: 13 });
+      map.fitBounds(bounds, { padding: [44, 52], maxZoom: 14 });
     };
 
     const markers = markersRef.current;
-    events.forEach((ev) => {
-      const label = getEventLabel(ev, language);
+    venueGroups.forEach((groupEvents) => {
+      const primary = groupEvents[0];
+      const labels = groupEvents.map((e) => getEventLabel(e, language)).join(' · ');
       const icon = L.icon({
         iconUrl: PEACOCK_PIN_URL,
         iconSize: [38, 44],
@@ -75,22 +86,22 @@ function VenueLeafletMap({ events, selectedId, onSelect, language }) {
       const popupEl = document.createElement('div');
       popupEl.className = 'venue-map-popup';
       const titleEl = document.createElement('strong');
-      titleEl.textContent = label;
-      const venueEl = document.createElement('span');
-      venueEl.textContent = getEventVenue(ev, language);
-      popupEl.append(titleEl, venueEl);
+      titleEl.textContent = getEventVenue(primary, language);
+      const eventsEl = document.createElement('span');
+      eventsEl.textContent = labels;
+      popupEl.append(titleEl, eventsEl);
 
-      const marker = L.marker(ev.coordinates, {
+      const marker = L.marker(primary.coordinates, {
         icon,
-        title: `${label} · ${ev.venue}`,
-        alt: label,
+        title: `${primary.venue} · ${labels}`,
+        alt: primary.venue,
         keyboard: true,
       })
         .addTo(map)
         .bindPopup(popupEl, { closeButton: false, autoPan: false });
 
-      marker.on('click', () => onSelectRef.current(ev.id));
-      markers.set(ev.id, marker);
+      marker.on('click', () => onSelectRef.current(primary.id));
+      groupEvents.forEach((ev) => markers.set(ev.id, marker));
     });
 
     fit();
@@ -101,15 +112,26 @@ function VenueLeafletMap({ events, selectedId, onSelect, language }) {
       ro.disconnect();
       markers.clear();
       map.remove();
+      mapInstanceRef.current = null;
     };
   }, [events, language, visible, t]);
 
   useEffect(() => {
-    markersRef.current.forEach((marker, id) => {
+    const selectedMarker = markersRef.current.get(selectedId);
+    const seen = new Set();
+    markersRef.current.forEach((marker) => {
+      if (seen.has(marker)) return;
+      seen.add(marker);
+      const isSelected = marker === selectedMarker;
       const el = marker.getElement();
-      el?.classList.toggle('venue-marker-selected', id === selectedId);
-      marker.setZIndexOffset(id === selectedId ? 500 : 0);
-      if (id !== selectedId) marker.closePopup();
+      el?.classList.toggle('venue-marker-selected', isSelected);
+      marker.setZIndexOffset(isSelected ? 500 : 0);
+      if (isSelected) {
+        marker.openPopup();
+        mapInstanceRef.current?.panTo(marker.getLatLng(), { animate: true });
+      } else {
+        marker.closePopup();
+      }
     });
   }, [selectedId, language, visible]);
 

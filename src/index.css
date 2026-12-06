@@ -397,7 +397,7 @@ button[lang]:focus-visible {
   z-index: 15;
   margin-top: -18px;
   padding-top: 0;
-  padding-bottom: clamp(138px, 20vw, 245px);
+  padding-bottom: clamp(220px, 32vw, 360px);
 }
 
 .fresco-story-clouds {
@@ -1009,6 +1009,7 @@ button[lang]:focus-visible {
   height: auto;
   pointer-events: none;
   user-select: none;
+  filter: brightness(0.95) saturate(0.92);
 }
 
 .temple-bell:focus-visible {
@@ -1055,6 +1056,46 @@ html[lang="gu"] :is(h1, h2, h3, h4, h5, h6, .font-display, .font-body, .font-han
   letter-spacing: normal;
 }
 
+html[lang="gu"] .fresco-hindu-hero .fresco-hero-copy {
+  padding-top: 92px;
+}
+
+@media (min-width: 768px) {
+  html[lang="gu"] .fresco-hindu-hero .fresco-hero-copy {
+    padding-top: clamp(95px, 13svh, 142px);
+  }
+}
+
+html[lang="gu"] .fresco-hindu-hero .hindu-hero-names {
+  line-height: 1.22;
+  margin: 8px 0;
+  gap: 2px;
+}
+
+html[lang="gu"] .fresco-hindu-hero .hindu-parent-name {
+  line-height: 1.35;
+}
+
+html[lang="gu"] .fresco-hindu-hero .hindu-hero-ampersand {
+  line-height: 1;
+}
+
+html[lang="gu"] .fresco-hindu-hero .fresco-hero-copy > p {
+  line-height: 1.45;
+}
+
+html[lang="gu"] .fresco-hindu-hero .fresco-hero-date {
+  margin-top: 4px;
+}
+
+html[lang="gu"] .fresco-hindu-hero .fresco-hero-day {
+  line-height: 1.05;
+}
+
+html[lang="gu"] .fresco-hindu-hero .fresco-hero-date span {
+  line-height: 1.35;
+}
+
 html[lang="gu"] .hindu-timeline-name {
   background: none;
   -webkit-text-fill-color: currentColor;
@@ -1063,6 +1104,10 @@ html[lang="gu"] .hindu-timeline-name {
 
 html[lang="gu"] .hindu-timeline-row {
   padding-bottom: 16px;
+}
+
+html[lang="gu"] .invitation-footer .footer-couple-text p {
+  line-height: 1.25;
 }
 
 html[lang="hi"] body,

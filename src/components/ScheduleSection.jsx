@@ -139,9 +139,6 @@ export function ScheduleSection() {
         <h2 className="font-display text-5xl md:text-7xl text-foreground mb-2">
           {t('program.sectionTitle')}
         </h2>
-        <p className="font-body text-sm tracking-[0.25em] uppercase text-foreground/50 mb-1">
-          {t('program.sectionSubtitle')}
-        </p>
         <p className="font-body text-[15px] md:text-base leading-relaxed tracking-wide text-foreground/60 italic max-w-[300px] mx-auto mt-4">
           {t('program.sectionIntro')}
         </p>
