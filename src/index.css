@@ -437,7 +437,7 @@ button[lang]:focus-visible {
   inset: 0;
   z-index: -1;
   background-color: #174967;
-  background-image: var(--celebration-texture);
+  background-image: url("./assets/wedding-navy-v3.webp");
   background-size: 100% 420%;
   background-position: center top;
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 44px, black calc(100% - 44px), transparent);
@@ -469,11 +469,11 @@ button[lang]:focus-visible {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--celebration-texture) center 91% / 100% 149% no-repeat;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent),
-    linear-gradient(to bottom, transparent, black 5% 96%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent),
-    linear-gradient(to bottom, transparent, black 5% 96%, transparent);
+  background: url("./assets/wedding-navy-v3.webp") center 91% / 100% 149% no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 96%, transparent);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }

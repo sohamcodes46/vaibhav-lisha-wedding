@@ -8,12 +8,7 @@ export function CelebrationSection() {
 
   return (
     <>
-      <section
-        className="fresco-celebration-backdrop relative isolate overflow-x-clip"
-        style={{
-          '--celebration-texture': 'url("./vrindavan/art/wedding-navy-v3.webp")',
-        }}
-      >
+      <section className="fresco-celebration-backdrop relative isolate overflow-x-clip">
         {/* Top Kund painting with fade effect at BOTH top and bottom */}
         <div className="relative px-6 overflow-x-clip">
           <img
