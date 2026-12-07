@@ -82,7 +82,7 @@ export function StorySection({ name1, name2 }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 + idx * 0.08 }}
-              className={`font-body text-[15px] md:text-[25px] leading-snug text-olive mx-auto ${
+              className={`font-body text-[14.5px] md:text-[20px] leading-relaxed text-olive mx-auto ${
                 idx === 1 ? 'max-w-[316px] md:max-w-[436px]' : 'max-w-[300px] md:max-w-[420px]'
               }`}
             >

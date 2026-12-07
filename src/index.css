@@ -70,7 +70,7 @@
   --olive: 64 32% 27%;
   --font-display: "Antic Didone Local", "Plus Jakarta Sans", "Helvetica Neue", Arial, serif;
   --font-script: "parfumerie-script", cursive;
-  --font-body: "Antic Didone Local", "Plus Jakarta Sans", "Helvetica Neue", Arial, serif;
+  --font-body: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
   --font-hand: "Reenie Beanie", cursive;
   --shadow-soft: 0 2px 15px -3px rgba(40, 105, 159, 0.08), 0 4px 6px -2px rgba(40, 105, 159, 0.04);
 }
@@ -842,7 +842,7 @@ button[lang]:focus-visible {
   overflow: hidden;
   z-index: 0;
   background: #f4eee0;
-  font-family: "Antic Didone Local", "Plus Jakarta Sans", "Helvetica Neue", Arial, serif;
+  font-family: var(--font-body);
 }
 
 @media (max-width: 380px) {
@@ -878,11 +878,12 @@ button[lang]:focus-visible {
   gap: 3px;
   text-align: center;
   color: #174967;
-  font-family: "Antic Didone Local", "Plus Jakarta Sans", "Helvetica Neue", Arial, serif;
+  font-family: var(--font-body);
 }
 
 .venue-map-popup strong {
   font-size: 16px;
+  font-family: var(--font-display);
 }
 
 .venue-map-popup span {
@@ -907,10 +908,16 @@ button[lang]:focus-visible {
   padding: 8px 4px;
   border: 1px solid #17496744;
   border-radius: 20px;
-  font: 13px "Antic Didone Local", "Plus Jakarta Sans", "Helvetica Neue", Arial, serif;
+  font: 12.5px var(--font-body);
   color: #174967;
   background: #fffaf0;
   cursor: pointer;
+}
+
+.venue-event-chips button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 3px);
 }
 
 .venue-event-chips button[aria-pressed="true"] {
@@ -1006,7 +1013,7 @@ button[lang]:focus-visible {
   transform: translate(-50%);
   white-space: nowrap;
   color: #175174;
-  font: 11px/1.4 "Antic Didone Local", "Plus Jakarta Sans", "Helvetica Neue", Arial, serif;
+  font: 11px/1.4 var(--font-body);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -1022,10 +1029,14 @@ button[lang]:focus-visible {
 }
 
 /* Gujarati & Hindi Typography Tweaks */
-html[lang="gu"] body,
-html[lang="gu"] :is(.font-display, .font-body, .font-hand),
-button[lang="gu"] {
+html[lang="gu"] :is(.font-display, .font-hand) {
   font-family: "Antic Didone Local", "Plus Jakarta Sans", "Noto Serif Gujarati", Kohinoor Gujarati, Shruti, serif;
+}
+
+html[lang="gu"] body,
+html[lang="gu"] .font-body,
+button[lang="gu"] {
+  font-family: "Plus Jakarta Sans", "Noto Serif Gujarati", Kohinoor Gujarati, Shruti, sans-serif;
 }
 
 button[lang="gu"] {
@@ -1085,10 +1096,14 @@ html[lang="gu"] .invitation-footer .footer-couple-text p {
   line-height: 1.25;
 }
 
-html[lang="hi"] body,
-html[lang="hi"] :is(.font-display, .font-body, .font-hand),
-button[lang="hi"] {
+html[lang="hi"] :is(.font-display, .font-hand) {
   font-family: "Antic Didone Local", "Plus Jakarta Sans", "Noto Serif Devanagari", Kohinoor Devanagari, Nirmala UI, Mangal, serif;
+}
+
+html[lang="hi"] body,
+html[lang="hi"] .font-body,
+button[lang="hi"] {
+  font-family: "Plus Jakarta Sans", "Noto Serif Devanagari", Kohinoor Devanagari, Nirmala UI, Mangal, serif;
 }
 
 html[lang="hi"] :is(h1, h2, h3, h4, h5, h6, .font-display, .font-body, .font-hand) {

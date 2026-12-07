@@ -68,7 +68,7 @@ export function IntroEnvelope({ onEnter, onStartMusic }) {
               if (currentTarget.currentTime > 0.05) setVideoPlaying(true);
               if (
                 Number.isFinite(currentTarget.duration) &&
-                currentTarget.currentTime >= Math.max(0, currentTarget.duration - 3.2)
+                currentTarget.currentTime >= Math.max(0, currentTarget.duration - 4.2)
               ) {
                 setShowHeroCopy(true);
               }

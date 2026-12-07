@@ -209,23 +209,6 @@
       ]
     },
     {
-      "id": "vagadiye-navanu",
-      "label": "Vagadiye navanu",
-      "labelGu": "વગાડિયે નવાનુ",
-      "dayOffset": 0,
-      "time": "14:45",
-      "image": "/vrindavan/assets/hindu-haldi.webp",
-      "venue": "Ram Vatika Party Lawns",
-      "venueGu": "રામ વાટિકા પાર્ટી લોન્સ",
-      "address": "Ram Vatika Party Lawns, 2nd 150 Feet Ring Road, Rajkot, Gujarat 360005",
-      "mapQuery": "Ram Vatika Party Lawns, Rajkot",
-      "mapUrl": "https://maps.app.goo.gl/JJnVxx8QMFUtxRi78?g_st=iw",
-      "coordinates": [
-        22.2414658,
-        70.7572117
-      ]
-    },
-    {
       "id": "var-ghodo",
       "label": "Var ghodo",
       "labelGu": "વરઘોડો",

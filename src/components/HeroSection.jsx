@@ -56,7 +56,7 @@ export function HeroCopy({ name1, name2, immediate = false, delaySeconds = 0 }) 
         </span>
       </h1>
 
-      <p className="relative font-body text-[clamp(11px,1.45svh,13.5px)] tracking-[0.2em] uppercase text-foreground max-w-[270px] md:max-w-xs leading-relaxed">
+      <p className="relative font-body text-[clamp(10px,1.25svh,12.5px)] tracking-[0.18em] uppercase text-foreground max-w-[270px] md:max-w-xs leading-relaxed">
         {t('hero.inviteLine1')}
         <br />
         {t('hero.inviteLine2')}
