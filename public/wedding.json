@@ -71,7 +71,7 @@
       "program.sectionTitle": "Our Celebrations",
       "program.sectionSubtitle": "{venueCity} · India Standard Time",
       "program.sectionIntro": "Moments of colour, music and celebration with the people we love.",
-      "program.note": "Note : Chandla pratha ane Gift bandh",
+      "program.note": "Note : Chandla pratha ane Gift bandh che",
       "dress.cruiseTitle": "With Our",
       "dress.cruiseTitle2": "Families",
       "dress.cruiseDate": "{weddingDay}",
@@ -121,7 +121,7 @@
       "program.sectionTitle": "અમારા પ્રસંગો",
       "program.sectionSubtitle": "{venueCity} · ભારતીય સમય અનુસાર",
       "program.sectionIntro": "અમારા પ્રિયજનો સાથે રંગ, સંગીત અને ખુશીઓની યાદગાર ઉજવણી.",
-      "program.note": "નોંધ : ચાંદલા પ્રથા અને ગિફ્ટ બંધ",
+      "program.note": "નોંધ : ચાંદલા પ્રથા અને ગિફ્ટ બંધ છે",
       "dress.cruiseTitle": "અમારા પરિવાર",
       "dress.cruiseTitle2": "સાથે",
       "dress.cruiseDate": "{weddingDay}",
@@ -316,8 +316,7 @@
               "Shree Krunalbhai Kantibhai Karetiya",
               "Shree Gautambhai Bharatbhai Karetiya",
               "Shree Chintanbhai Ravjibhai Karetiya"
-            ],
-            "trail": "Shree Dev Hardikbhai Karetiya"
+            ]
           }
         ]
       },
@@ -399,8 +398,7 @@
               "શ્રી કૃણાલભાઈ કાંતિભાઈ કારેટીયા",
               "શ્રી ગૌતમભાઈ ભરતભાઈ કારેટીયા",
               "શ્રી ચિંતનભાઈ રવજીભાઈ કારેટીયા"
-            ],
-            "trail": "શ્રી દેવ હાર્દિકભાઈ કારેટીયા"
+            ]
           }
         ]
       },

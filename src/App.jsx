@@ -25,6 +25,7 @@ function InvitationContent() {
   const [heroStarted, setHeroStarted] = useState(false);
   const audioRef = useRef(null);
   const synthRef = useRef(null);
+  const userToggledMusicRef = useRef(false);
 
   const [name1, name2] = details.names;
 
@@ -60,7 +61,23 @@ function InvitationContent() {
       .catch(() => setMusicPlaying(false));
   }
 
+  useEffect(() => {
+    if (!features.music || musicPlaying || userToggledMusicRef.current) return;
+    const onFirstGesture = (e) => {
+      if (userToggledMusicRef.current) return;
+      if (e.target instanceof Element && e.target.closest('button, a')) return;
+      startMusic();
+    };
+    window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+    window.addEventListener('keydown', onFirstGesture, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+    };
+  }, [features.music, musicPlaying]);
+
   function toggleMusic() {
+    userToggledMusicRef.current = true;
     if (data.media?.music && audioRef.current) {
       if (audioRef.current.paused) {
         startMusic();

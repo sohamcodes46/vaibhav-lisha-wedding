@@ -18,17 +18,29 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout V2 (main)
         uses: actions/checkout@v4
+      - name: Checkout V1 (v1)
+        uses: actions/checkout@v4
+        with:
+          ref: v1
+          path: _v1
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
-      - name: Install dependencies
-        run: npm ci
-      - name: Build
-        run: npm run build
+      - name: Build V2 (root)
+        run: |
+          npm ci
+          npm run build
+      - name: Build V1 (/v1/)
+        run: |
+          cd _v1
+          npm ci
+          npm run build
+          mkdir -p ../dist/v1
+          cp -R dist/. ../dist/v1/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

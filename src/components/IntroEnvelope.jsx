@@ -4,9 +4,8 @@ import { useWedding } from '../context/WeddingContext';
 import { HeroCopy } from './HeroSection';
 
 export function IntroEnvelope({ onEnter, onStartMusic }) {
-  const { t, data, details } = useWedding();
+  const { data, details } = useWedding();
   const videoRef = useRef(null);
-  const [opened, setOpened] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [showHeroCopy, setShowHeroCopy] = useState(false);
 
@@ -16,34 +15,41 @@ export function IntroEnvelope({ onEnter, onStartMusic }) {
   const [name1, name2] = details.names;
 
   useEffect(() => {
-    if (!opened || introVideo) return;
-    const id = setTimeout(onEnter, 1000);
-    return () => clearTimeout(id);
-  }, [opened, introVideo, onEnter]);
+    if (!introVideo) {
+      const id = setTimeout(onEnter, 1000);
+      return () => clearTimeout(id);
+    }
 
-  function handleOpen() {
-    if (opened) return;
-    setOpened(true);
+    const video = videoRef.current;
+    if (!video) return;
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Fallback: if strict power-saving blocks autoplay, tapping opens/advances
+      });
+    }
+  }, [introVideo, onEnter]);
+
+  function handleTapFallback() {
     onStartMusic?.();
-    if (introVideo && videoRef.current) {
+    if (introVideo && videoRef.current && videoRef.current.paused) {
       videoRef.current.play().catch(onEnter);
     }
   }
 
   return (
     <>
-      <motion.button
-        type="button"
-        disabled={opened}
-        aria-label={t('envelope.open')}
+      <motion.div
+        role="presentation"
         className="hindu-envelope"
         initial={{ opacity: 1 }}
         exit={{ opacity: 0, pointerEvents: 'none' }}
         transition={{ duration: 0.9, ease: 'easeInOut' }}
-        onClick={handleOpen}
+        onClick={handleTapFallback}
       >
         <img
-          src={opened && !introVideo && introOpenImage ? introOpenImage : introPoster}
+          src={!introVideo && introOpenImage ? introOpenImage : introPoster}
           alt=""
           draggable={false}
         />
@@ -54,6 +60,7 @@ export function IntroEnvelope({ onEnter, onStartMusic }) {
             src={introVideo}
             poster={introPoster}
             style={{ opacity: videoPlaying ? 1 : 0 }}
+            autoPlay
             muted
             playsInline
             preload="auto"
@@ -67,16 +74,10 @@ export function IntroEnvelope({ onEnter, onStartMusic }) {
               }
             }}
             onEnded={onEnter}
-            onError={() => {
-              if (opened) onEnter();
-            }}
+            onError={onEnter}
           />
         )}
-
-        {!opened && (
-          <span className="hindu-envelope-label">{t('envelope.open')}</span>
-        )}
-      </motion.button>
+      </motion.div>
 
       {showHeroCopy && (
         <motion.div

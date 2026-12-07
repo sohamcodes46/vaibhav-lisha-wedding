@@ -214,7 +214,7 @@ export function ScheduleSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mt-10 mx-auto max-w-[340px] border-y border-[#174967]/20 py-3 px-4 text-center font-body text-sm md:text-base italic tracking-wide text-[#174967]"
+        className="program-note-highlight mt-10 mx-auto max-w-[380px] md:max-w-[460px] border-y-2 border-[#174967]/30 py-3.5 px-5 text-center text-[16px] sm:text-[18px] md:text-[21px] font-bold tracking-wide text-[#174967]"
       >
         {t('program.note')}
       </motion.p>
