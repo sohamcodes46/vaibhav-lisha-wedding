@@ -48,7 +48,7 @@ export function CelebrationSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <h3 className="font-display text-[24px] md:text-[48px] text-background leading-tight">
+              <h3 className="font-display text-[20px] sm:text-[23px] md:text-[40px] text-background leading-tight">
                 {t('events.weddingName1')}
               </h3>
               <p className="fresco-celebration-venue font-body uppercase text-background/80">

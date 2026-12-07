@@ -90,7 +90,14 @@ export function FamiliesSection() {
                 </p>
 
                 {roster.length > 0 && (
-                  <div className="family-roster-container w-full mt-5 pt-4 border-t border-[#e7d6a5]/30 space-y-4">
+                  <div
+                    className="w-full mt-5 pt-4 border-t border-[#e7d6a5]/30 space-y-4"
+                    style={
+                      isEn
+                        ? { fontFamily: '"Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif' }
+                        : undefined
+                    }
+                  >
                     {roster.map((group) => (
                       <div key={group.title} className="space-y-1.5">
                         <div className="flex items-center justify-center gap-2 text-[#f5e4ad]">
@@ -107,7 +114,7 @@ export function FamiliesSection() {
                               <p
                                 className={`text-[#fffaf0] font-medium ${
                                   isEn
-                                    ? 'family-name-sans text-[10px] md:text-[11px] whitespace-nowrap'
+                                    ? 'text-[9.5px] md:text-[10.5px] tracking-normal whitespace-nowrap'
                                     : 'font-body text-[10.5px] md:text-[12px]'
                                 }`}
                               >
@@ -119,9 +126,14 @@ export function FamiliesSection() {
                               <div
                                 className={`grid grid-cols-2 leading-[1.45] text-[#fffaf0]/95 ${
                                   isEn
-                                    ? 'family-name-sans family-cols-en gap-x-2 md:gap-x-2.5 gap-y-1'
+                                    ? 'gap-x-1.5 md:gap-x-2.5 gap-y-1 tracking-[-0.01em]'
                                     : 'font-body gap-x-3 gap-y-1 text-[10px] md:text-[11.5px]'
                                 }`}
+                                style={
+                                  isEn
+                                    ? { fontSize: 'clamp(6px, 1.72vw, 8px)' }
+                                    : undefined
+                                }
                               >
                                 {block.cols.map((person, pIdx) => (
                                   <span key={pIdx} className={`block ${isEn ? 'whitespace-nowrap' : ''}`}>
@@ -135,7 +147,7 @@ export function FamiliesSection() {
                               <div
                                 className={`space-y-0.5 leading-[1.45] text-[#fffaf0]/95 ${
                                   isEn
-                                    ? 'family-name-sans text-[9px] md:text-[10.5px]'
+                                    ? 'text-[8.5px] md:text-[10px] tracking-normal'
                                     : 'font-body text-[10px] md:text-[11.5px]'
                                 }`}
                               >
@@ -151,7 +163,7 @@ export function FamiliesSection() {
                               <p
                                 className={`leading-[1.45] text-[#fffaf0]/95 pt-0.5 ${
                                   isEn
-                                    ? 'family-name-sans text-[9px] md:text-[10.5px] whitespace-nowrap'
+                                    ? 'text-[8.5px] md:text-[10px] tracking-normal whitespace-nowrap'
                                     : 'font-body text-[10px] md:text-[11.5px]'
                                 }`}
                               >
