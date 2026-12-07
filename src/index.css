@@ -240,14 +240,8 @@ body {
 }
 
 .fresco-hindu-hero .fresco-hero-copy {
-  padding-top: 90px;
+  padding-top: clamp(94px, 14.5svh, 155px);
   padding-bottom: 16px;
-}
-
-@media (min-width: 768px) {
-  .fresco-hindu-hero .fresco-hero-copy {
-    padding-top: clamp(95px, 14svh, 150px);
-  }
 }
 
 .hindu-invocation {
@@ -258,41 +252,23 @@ body {
 }
 
 .hindu-invocation img {
-  width: 44px;
+  width: clamp(44px, 5.2svh, 58px);
   aspect-ratio: 1;
   object-fit: contain;
 }
 
-@media (min-width: 768px) {
-  .hindu-invocation img {
-    width: 56px;
-  }
-}
-
 .hindu-invocation p {
-  font: 12px/1.45 "Noto Serif Devanagari", Kohinoor Devanagari, Nirmala UI, Mangal, serif;
-}
-
-@media (min-width: 768px) {
-  .hindu-invocation p {
-    font-size: 14px;
-  }
+  font: clamp(12px, 1.55svh, 15px)/1.45 "Noto Serif Devanagari", Kohinoor Devanagari, Nirmala UI, Mangal, serif;
 }
 
 .hindu-hero-names {
   display: grid;
   justify-items: center;
-  gap: 3px;
-  margin: 12px 0;
-  font-size: 34px;
+  gap: 4px;
+  margin: clamp(10px, 1.5svh, 16px) 0;
+  font-size: clamp(34px, 4.4svh, 46px);
   font-weight: 400;
-  line-height: 0.98;
-}
-
-@media (min-width: 768px) {
-  .hindu-hero-names {
-    font-size: 40px;
-  }
+  line-height: 1;
 }
 
 .hindu-hero-person {
@@ -302,15 +278,9 @@ body {
 }
 
 .hindu-parent-name {
-  font-size: 10px;
+  font-size: clamp(10.5px, 1.35svh, 13px);
   font-weight: 400;
   line-height: 1.3;
-}
-
-@media (min-width: 768px) {
-  .hindu-parent-name {
-    font-size: 12px;
-  }
 }
 
 .hindu-hero-ampersand {
@@ -320,12 +290,12 @@ body {
 }
 
 .fresco-hindu-hero .fresco-hero-date {
-  margin-top: 6px;
+  margin-top: clamp(8px, 1.2svh, 14px);
   margin-bottom: 4px;
 }
 
 .fresco-hero-day {
-  font-size: 36px;
+  font-size: clamp(38px, 5svh, 54px);
 }
 
 .fresco-hindu-hero .fresco-hero-venue-label {
@@ -714,6 +684,19 @@ button[lang]:focus-visible {
   background-size: 100% auto;
 }
 
+.family-roster-container {
+  container-type: inline-size;
+}
+
+.family-name-sans {
+  font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.family-cols-en {
+  font-size: clamp(6.4px, 2.22cqw, 8.8px);
+}
+
 .family-top-feathers {
   position: absolute;
   left: 50%;
@@ -725,7 +708,20 @@ button[lang]:focus-visible {
 }
 
 @media (min-width: 768px) {
-  .family-top-feathers {
+  .family-roster-container {
+  container-type: inline-size;
+}
+
+.family-name-sans {
+  font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.family-cols-en {
+  font-size: clamp(6.4px, 2.22cqw, 8.8px);
+}
+
+.family-top-feathers {
     top: -58px;
     width: 595px;
   }
@@ -1064,13 +1060,7 @@ html[lang="gu"] :is(h1, h2, h3, h4, h5, h6, .font-display, .font-body, .font-han
 }
 
 html[lang="gu"] .fresco-hindu-hero .fresco-hero-copy {
-  padding-top: 92px;
-}
-
-@media (min-width: 768px) {
-  html[lang="gu"] .fresco-hindu-hero .fresco-hero-copy {
-    padding-top: clamp(95px, 13svh, 142px);
-  }
+  padding-top: clamp(94px, 13.5svh, 145px);
 }
 
 html[lang="gu"] .fresco-hindu-hero .hindu-hero-names {

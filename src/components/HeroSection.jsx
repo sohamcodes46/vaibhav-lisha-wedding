@@ -56,7 +56,7 @@ export function HeroCopy({ name1, name2, immediate = false, delaySeconds = 0 }) 
         </span>
       </h1>
 
-      <p className="relative font-body md:text-xs tracking-[0.2em] uppercase text-foreground max-w-[260px] md:max-w-xs leading-relaxed text-[10px]">
+      <p className="relative font-body text-[clamp(10.5px,1.35svh,13px)] tracking-[0.2em] uppercase text-foreground max-w-[270px] md:max-w-xs leading-relaxed">
         {t('hero.inviteLine1')}
         <br />
         {t('hero.inviteLine2')}
@@ -75,16 +75,16 @@ export function HeroCopy({ name1, name2, immediate = false, delaySeconds = 0 }) 
           aria-hidden="true"
           className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 -scale-x-100 rotate-[105deg] -right-[66px] w-[38px] max-w-none md:-right-[86px] md:w-[51px]"
         />
-        <span className="font-body text-[10px] md:text-xs tracking-[0.34em] uppercase opacity-85 pl-[0.34em]">
+        <span className="font-body text-[clamp(10px,1.3svh,12.5px)] tracking-[0.34em] uppercase opacity-85 pl-[0.34em]">
           {parts.month}
         </span>
-        <span className="fresco-hero-day font-display leading-none md:text-6xl text-5xl mt-0.5">
+        <span className="fresco-hero-day font-display leading-none mt-0.5">
           {parts.day}
         </span>
-        <span className="font-body text-[9px] md:text-[10px] tracking-[0.32em] uppercase mt-0.5 opacity-80 pl-[0.32em]">
+        <span className="font-body text-[clamp(9.5px,1.15svh,11px)] tracking-[0.32em] uppercase mt-0.5 opacity-80 pl-[0.32em]">
           {parts.weekday}
         </span>
-        <span className="font-body text-[10px] md:text-xs tracking-[0.3em] uppercase mt-0 opacity-85 pl-[0.3em]">
+        <span className="font-body text-[clamp(10px,1.28svh,12.5px)] tracking-[0.3em] uppercase mt-0 opacity-85 pl-[0.3em]">
           {parts.year}
         </span>
       </div>

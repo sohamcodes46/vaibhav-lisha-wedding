@@ -90,7 +90,7 @@ export function FamiliesSection() {
                 </p>
 
                 {roster.length > 0 && (
-                  <div className="w-full mt-5 pt-4 border-t border-[#e7d6a5]/30 space-y-4">
+                  <div className="family-roster-container w-full mt-5 pt-4 border-t border-[#e7d6a5]/30 space-y-4">
                     {roster.map((group) => (
                       <div key={group.title} className="space-y-1.5">
                         <div className="flex items-center justify-center gap-2 text-[#f5e4ad]">
@@ -105,10 +105,10 @@ export function FamiliesSection() {
                           <div key={bIdx} className="space-y-1 pt-0.5">
                             {block.lead && (
                               <p
-                                className={`font-body text-[#fffaf0] font-medium ${
+                                className={`text-[#fffaf0] font-medium ${
                                   isEn
-                                    ? 'text-[10px] md:text-[11.5px] whitespace-nowrap'
-                                    : 'text-[10.5px] md:text-[12px]'
+                                    ? 'family-name-sans text-[10px] md:text-[11px] whitespace-nowrap'
+                                    : 'font-body text-[10.5px] md:text-[12px]'
                                 }`}
                               >
                                 {block.lead}
@@ -117,10 +117,10 @@ export function FamiliesSection() {
 
                             {block.cols && (
                               <div
-                                className={`grid grid-cols-2 leading-[1.4] text-[#fffaf0]/90 font-body ${
+                                className={`grid grid-cols-2 leading-[1.45] text-[#fffaf0]/95 ${
                                   isEn
-                                    ? 'gap-x-1.5 md:gap-x-2 gap-y-1 text-[clamp(7.2px,2.18vw,9.4px)] md:text-[9.6px]'
-                                    : 'gap-x-3 gap-y-1 text-[10px] md:text-[11.5px]'
+                                    ? 'family-name-sans family-cols-en gap-x-2 md:gap-x-2.5 gap-y-1'
+                                    : 'font-body gap-x-3 gap-y-1 text-[10px] md:text-[11.5px]'
                                 }`}
                               >
                                 {block.cols.map((person, pIdx) => (
@@ -133,8 +133,10 @@ export function FamiliesSection() {
 
                             {block.lines && (
                               <div
-                                className={`space-y-0.5 leading-[1.42] text-[#fffaf0]/90 font-body ${
-                                  isEn ? 'text-[9.5px] md:text-[11px]' : 'text-[10px] md:text-[11.5px]'
+                                className={`space-y-0.5 leading-[1.45] text-[#fffaf0]/95 ${
+                                  isEn
+                                    ? 'family-name-sans text-[9px] md:text-[10.5px]'
+                                    : 'font-body text-[10px] md:text-[11.5px]'
                                 }`}
                               >
                                 {block.lines.map((line, lIdx) => (
@@ -147,10 +149,10 @@ export function FamiliesSection() {
 
                             {block.trail && (
                               <p
-                                className={`font-body leading-[1.4] text-[#fffaf0]/90 pt-0.5 ${
+                                className={`leading-[1.45] text-[#fffaf0]/95 pt-0.5 ${
                                   isEn
-                                    ? 'text-[9.5px] md:text-[11px] whitespace-nowrap'
-                                    : 'text-[10px] md:text-[11.5px]'
+                                    ? 'family-name-sans text-[9px] md:text-[10.5px] whitespace-nowrap'
+                                    : 'font-body text-[10px] md:text-[11.5px]'
                                 }`}
                               >
                                 {block.trail}
