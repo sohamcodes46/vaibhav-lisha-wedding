@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { WeddingProvider, useWedding } from './context/WeddingContext';
 import { AmbientFlutePlayer } from './utils/audio';
@@ -44,9 +44,13 @@ function InvitationContent() {
     };
   }, []);
 
-  function startMusic() {
+  const startMusic = useCallback(() => {
     if (!features.music) return;
     if (data.media?.music && audioRef.current) {
+      if (!audioRef.current.paused) {
+        setMusicPlaying(true);
+        return;
+      }
       audioRef.current.volume = 0.5;
       audioRef.current
         .play()
@@ -59,7 +63,12 @@ function InvitationContent() {
       .start()
       .then(() => setMusicPlaying(true))
       .catch(() => setMusicPlaying(false));
-  }
+  }, [features.music, data.media?.music]);
+
+  useEffect(() => {
+    if (!features.music || userToggledMusicRef.current) return;
+    startMusic();
+  }, [features.music, startMusic]);
 
   useEffect(() => {
     if (!features.music || musicPlaying || userToggledMusicRef.current) return;
@@ -68,13 +77,17 @@ function InvitationContent() {
       if (e.target instanceof Element && e.target.closest('button, a')) return;
       startMusic();
     };
+    window.addEventListener('touchstart', onFirstGesture, { passive: true });
     window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+    window.addEventListener('click', onFirstGesture, { passive: true });
     window.addEventListener('keydown', onFirstGesture, { passive: true });
     return () => {
+      window.removeEventListener('touchstart', onFirstGesture);
       window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('click', onFirstGesture);
       window.removeEventListener('keydown', onFirstGesture);
     };
-  }, [features.music, musicPlaying]);
+  }, [features.music, musicPlaying, startMusic]);
 
   function toggleMusic() {
     userToggledMusicRef.current = true;
@@ -131,7 +144,7 @@ function InvitationContent() {
         <audio
           ref={audioRef}
           src={data.media.music}
-          preload="none"
+          preload="auto"
           loop
           onPlay={() => setMusicPlaying(true)}
           onPause={() => setMusicPlaying(false)}
