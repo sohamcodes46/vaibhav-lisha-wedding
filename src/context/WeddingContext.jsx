@@ -3,8 +3,24 @@ import { getLocaleCode } from '../utils/dateUtils';
 
 const WeddingContext = createContext(null);
 
+function getInitialLanguage(data) {
+  const supported = new Set((data.languages || []).map((l) => l.code));
+  if (typeof window !== 'undefined') {
+    const queryLang = new URLSearchParams(window.location.search).get('lang');
+    if (queryLang && supported.has(queryLang)) return queryLang;
+
+    const docDefault = document.documentElement.dataset.defaultLang;
+    if (docDefault && supported.has(docDefault)) return docDefault;
+
+    if (/(?:^|\/)gu(?:\/|$)/.test(window.location.pathname) && supported.has('gu')) {
+      return 'gu';
+    }
+  }
+  return data.languages?.[0]?.code || 'en';
+}
+
 export function WeddingProvider({ data, children }) {
-  const [language, setLanguage] = useState(data.languages?.[0]?.code || 'en');
+  const [language, setLanguage] = useState(() => getInitialLanguage(data));
 
   useEffect(() => {
     document.documentElement.lang = language;
