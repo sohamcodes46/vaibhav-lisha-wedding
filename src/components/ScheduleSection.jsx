@@ -87,10 +87,12 @@ export function ScheduleSection() {
   const timelineRef = useRef(null);
   const heartRef = useRef(null);
 
-  const days = [-2, -1, 0, 1, 2].map((offset) =>
+  const dayOffsets = [...new Set((data.events ?? []).map((ev) => ev.dayOffset ?? 0))].sort(
+    (a, b) => a - b
+  );
+  const days = (dayOffsets.length ? dayOffsets : [0]).map((offset) =>
     parseUtcDate(data.date, offset).getUTCDate()
   );
-  const highlightDay = parseUtcDate(data.date).getUTCDate();
 
   useEffect(() => {
     let rafId = 0;
@@ -145,26 +147,20 @@ export function ScheduleSection() {
       </motion.div>
 
       <div className="flex items-center justify-center gap-4 md:gap-6 mb-6">
-        {days.map((d) =>
-          d === highlightDay ? (
-            <div
-              key={d}
-              className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16 -mx-1"
-            >
-              <BeatingHeart
-                className="absolute inset-0"
-                heartClassName="absolute inset-0 translate-y-[2px] w-full h-full"
-              />
-              <span className="relative font-display text-xl md:text-2xl text-primary-foreground pt-1">
-                {d}
-              </span>
-            </div>
-          ) : (
-            <span key={d} className="font-display text-xl md:text-2xl text-foreground/70">
+        {days.map((d) => (
+          <div
+            key={d}
+            className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16"
+          >
+            <BeatingHeart
+              className="absolute inset-0"
+              heartClassName="absolute inset-0 translate-y-[2px] w-full h-full"
+            />
+            <span className="relative font-display text-xl md:text-2xl text-primary-foreground pt-1">
               {d}
             </span>
-          )
-        )}
+          </div>
+        ))}
       </div>
 
       <div className="hindu-timeline" ref={timelineRef}>
@@ -209,12 +205,38 @@ export function ScheduleSection() {
         ))}
       </div>
 
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mt-14 md:mt-16 mx-auto max-w-[380px] md:max-w-[460px] border-t-2 border-[#174967]/30 pt-5 pb-3 px-5 text-center"
+      >
+        <p className="font-display text-xl md:text-2xl text-foreground/85 tracking-wide mb-5">
+          {t('program.compliments')}
+        </p>
+        <div className="flex items-center justify-center gap-8 md:gap-12 flex-wrap">
+          <img
+            src="/vrindavan/assets/logo-udbhav.png"
+            alt="Udbhav Foundation"
+            loading="lazy"
+            className="h-14 sm:h-16 md:h-20 w-auto object-contain"
+          />
+          <img
+            src="/vrindavan/assets/logo-davat.png"
+            alt="Davat Beverages Limited"
+            loading="lazy"
+            className="h-14 sm:h-16 md:h-20 w-auto object-contain"
+          />
+        </div>
+      </motion.div>
+
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="program-note-highlight mt-10 mx-auto max-w-[380px] md:max-w-[460px] border-y-2 border-[#174967]/30 py-3.5 px-5 text-center text-[16px] sm:text-[18px] md:text-[21px] font-bold tracking-wide text-[#174967]"
+        className="program-note-highlight mt-3 mx-auto max-w-[380px] md:max-w-[460px] border-y-2 border-[#174967]/30 py-3.5 px-5 text-center text-[16px] sm:text-[18px] md:text-[21px] font-bold tracking-wide text-[#174967]"
       >
         {t('program.note')}
       </motion.p>

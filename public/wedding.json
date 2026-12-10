@@ -71,6 +71,7 @@
       "program.sectionTitle": "Our Celebrations",
       "program.sectionSubtitle": "{venueCity} · India Standard Time",
       "program.sectionIntro": "Moments of colour, music and celebration with the people we love.",
+      "program.compliments": "With Best Compliments",
       "program.note": "Note : Chandla pratha ane Gift bandh che",
       "dress.cruiseTitle": "With Our",
       "dress.cruiseTitle2": "Families",
@@ -121,6 +122,7 @@
       "program.sectionTitle": "અમારા પ્રસંગો",
       "program.sectionSubtitle": "{venueCity} · ભારતીય સમય અનુસાર",
       "program.sectionIntro": "અમારા પ્રિયજનો સાથે રંગ, સંગીત અને ખુશીઓની યાદગાર ઉજવણી.",
+      "program.compliments": "શુભેચ્છા સહ",
       "program.note": "નોંધ : ચાંદલા પ્રથા અને ગિફ્ટ બંધ છે",
       "dress.cruiseTitle": "અમારા પરિવાર",
       "dress.cruiseTitle2": "સાથે",
@@ -153,8 +155,8 @@
     }
   },
   "parents": {
-    "groom": "(S/o Arvindbhai & Miraben Karetiya)",
-    "bride": "(D/o Dilipbhai & Chetnaben Kalariya)"
+    "groom": "(S/o Miraben & Arvindbhai Karetiya)",
+    "bride": "(D/o Chetnaben & Dilipbhai Kalariya)"
   },
   "events": [
     {
@@ -250,8 +252,8 @@
         "લીશા"
       ],
       "parents": {
-        "groom": "(અરવિંદભાઈ અને મીરાબેન કારેટીયાના સુપુત્ર)",
-        "bride": "(દિલીપભાઈ અને ચેતનાબેન કલારીયાની સુપુત્રી)"
+        "groom": "(મીરાબેન અને અરવિંદભાઈ કારેટીયાના સુપુત્ર)",
+        "bride": "(ચેતનાબેન અને દિલીપભાઈ કલારીયાની સુપુત્રી)"
       },
       "venueName": "રામ વાટિકા પાર્ટી લોન્સ",
       "venueCity": "રાજકોટ",
