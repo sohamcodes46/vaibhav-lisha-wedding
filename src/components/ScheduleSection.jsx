@@ -7,6 +7,7 @@ import {
   formatEventTimeRange,
   getEventLabel,
 } from '../utils/dateUtils';
+import { assetUrl } from '../utils/assetUrl';
 
 function HeartIcon({ className }) {
   return (
@@ -217,13 +218,13 @@ export function ScheduleSection() {
         </p>
         <div className="flex items-center justify-center gap-8 md:gap-12 flex-wrap">
           <img
-            src="/vrindavan/assets/logo-udbhav.png"
+            src={assetUrl('/vrindavan/assets/logo-udbhav.png')}
             alt="Udbhav Foundation"
             loading="lazy"
             className="h-14 sm:h-16 md:h-20 w-auto object-contain"
           />
           <img
-            src="/vrindavan/assets/logo-davat.png"
+            src={assetUrl('/vrindavan/assets/logo-davat.png')}
             alt="Davat Beverages Limited"
             loading="lazy"
             className="h-14 sm:h-16 md:h-20 w-auto object-contain"
