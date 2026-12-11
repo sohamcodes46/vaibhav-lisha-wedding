@@ -1,21 +1,34 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { WeddingProvider, useWedding } from './context/WeddingContext';
 import { AmbientFlutePlayer } from './utils/audio';
 import { assetUrl, resolveConfigAssets } from './utils/assetUrl';
 import { IntroEnvelope } from './components/IntroEnvelope';
 import { HeroSection } from './components/HeroSection';
-import { StorySection } from './components/StorySection';
-import { CelebrationSection } from './components/CelebrationSection';
-import { ScheduleSection } from './components/ScheduleSection';
-import { FamiliesSection } from './components/FamiliesSection';
-import { VenuesSection } from './components/VenuesSection';
-import { FooterSection } from './components/FooterSection';
 import {
   AutoScrollButton,
   LanguageSwitcher,
   MusicButton,
 } from './components/FloatingControls';
+
+const StorySection = lazy(() =>
+  import('./components/StorySection').then((m) => ({ default: m.StorySection }))
+);
+const CelebrationSection = lazy(() =>
+  import('./components/CelebrationSection').then((m) => ({ default: m.CelebrationSection }))
+);
+const ScheduleSection = lazy(() =>
+  import('./components/ScheduleSection').then((m) => ({ default: m.ScheduleSection }))
+);
+const FamiliesSection = lazy(() =>
+  import('./components/FamiliesSection').then((m) => ({ default: m.FamiliesSection }))
+);
+const VenuesSection = lazy(() =>
+  import('./components/VenuesSection').then((m) => ({ default: m.VenuesSection }))
+);
+const FooterSection = lazy(() =>
+  import('./components/FooterSection').then((m) => ({ default: m.FooterSection }))
+);
 
 function InvitationContent() {
   const { data, details } = useWedding();
@@ -121,12 +134,14 @@ function InvitationContent() {
               onStarted={() => setHeroStarted(true)}
             />
           )}
-          {sections.story && <StorySection name1={name1} name2={name2} />}
-          {sections.celebration && <CelebrationSection />}
-          {sections.schedule && <ScheduleSection />}
-          {sections.families && <FamiliesSection />}
-          {sections.venues && <VenuesSection />}
-          {sections.footer && <FooterSection name1={name1} name2={name2} />}
+          <Suspense fallback={null}>
+            {sections.story && <StorySection name1={name1} name2={name2} />}
+            {sections.celebration && <CelebrationSection />}
+            {sections.schedule && <ScheduleSection />}
+            {sections.families && <FamiliesSection />}
+            {sections.venues && <VenuesSection />}
+            {sections.footer && <FooterSection name1={name1} name2={name2} />}
+          </Suspense>
         </main>
       )}
 
