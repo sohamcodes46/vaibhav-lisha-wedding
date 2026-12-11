@@ -216,7 +216,7 @@ export function ScheduleSection() {
         <p className="font-display text-xl md:text-2xl text-foreground/85 tracking-wide mb-5">
           {t('program.compliments')}
         </p>
-        <div className="flex items-center justify-center gap-8 md:gap-12 flex-wrap">
+        <div className="flex items-center justify-center gap-6 sm:gap-8 md:gap-10 flex-wrap">
           <img
             src={assetUrl('/vrindavan/assets/logo-udbhav.png')}
             alt="Udbhav Foundation"
@@ -228,6 +228,12 @@ export function ScheduleSection() {
             alt="Davat Beverages Limited"
             loading="lazy"
             className="h-14 sm:h-16 md:h-20 w-auto object-contain"
+          />
+          <img
+            src={assetUrl('/vrindavan/assets/logo-dream-pet.png')}
+            alt="Dream Pet"
+            loading="lazy"
+            className="h-9 sm:h-11 md:h-12 w-auto object-contain"
           />
         </div>
       </motion.div>
