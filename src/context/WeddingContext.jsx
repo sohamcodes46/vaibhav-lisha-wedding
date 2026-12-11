@@ -12,7 +12,7 @@ function getInitialLanguage(data) {
     const docDefault = document.documentElement.dataset.defaultLang;
     if (docDefault && supported.has(docDefault)) return docDefault;
 
-    if (/(?:^|\/)gu(?:\/|$)/.test(window.location.pathname) && supported.has('gu')) {
+    if (/(?:^|\/)guj?(?:\/|$)/.test(window.location.pathname) && supported.has('gu')) {
       return 'gu';
     }
   }
