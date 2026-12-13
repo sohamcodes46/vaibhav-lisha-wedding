@@ -9,7 +9,18 @@ export function getLocaleCode(language) {
   return 'en-IN';
 }
 
+export function formatNumericDate(dateStr, offsetDays = 0) {
+  const dt = parseUtcDate(dateStr, offsetDays);
+  const dd = String(dt.getUTCDate()).padStart(2, '0');
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const yyyy = dt.getUTCFullYear();
+  return `${dd}-${mm}-${yyyy}`;
+}
+
 export function formatEventDate(event, baseDateStr, language, options = {}) {
+  if (language === 'gu') {
+    return formatNumericDate(baseDateStr, event.dayOffset || 0);
+  }
   const dt = parseUtcDate(baseDateStr, event.dayOffset || 0);
   return dt.toLocaleDateString(getLocaleCode(language), {
     day: 'numeric',
@@ -21,6 +32,17 @@ export function formatEventDate(event, baseDateStr, language, options = {}) {
 
 export function formatEventTime(time24, language) {
   const [hh, mm] = time24.split(':').map(Number);
+  if (language === 'gu') {
+    const h12 = hh % 12 || 12;
+    const minStr = String(mm).padStart(2, '0');
+    let period = 'સાંજે';
+    if (hh < 12) {
+      period = 'સવારે';
+    } else if (hh < 16) {
+      period = 'બપોરે';
+    }
+    return `${period} ${h12}:${minStr}`;
+  }
   const dt = new Date(Date.UTC(2027, 0, 1, hh, mm));
   return dt.toLocaleTimeString(getLocaleCode(language), {
     hour: 'numeric',

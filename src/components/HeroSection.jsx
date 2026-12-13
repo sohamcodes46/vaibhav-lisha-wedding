@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
-import { parseUtcDate, getLocaleCode } from '../utils/dateUtils';
+import { parseUtcDate, getLocaleCode, formatNumericDate } from '../utils/dateUtils';
 
 export function HeroCopy({ name1, name2, immediate = false, delaySeconds = 0 }) {
   const { t, language, details, data } = useWedding();
@@ -75,18 +75,26 @@ export function HeroCopy({ name1, name2, immediate = false, delaySeconds = 0 }) 
           aria-hidden="true"
           className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 -scale-x-100 rotate-[105deg] -right-[66px] w-[38px] max-w-none md:-right-[86px] md:w-[51px]"
         />
-        <span className="font-body text-[clamp(10.5px,1.35svh,13px)] tracking-[0.34em] uppercase opacity-85 pl-[0.34em]">
-          {parts.month}
-        </span>
-        <span className="fresco-hero-day font-display leading-none mt-0.5">
-          {parts.day}
-        </span>
-        <span className="font-body text-[clamp(10px,1.25svh,12px)] tracking-[0.32em] uppercase mt-0.5 opacity-80 pl-[0.32em]">
-          {parts.weekday}
-        </span>
-        <span className="font-body text-[clamp(10.5px,1.35svh,13px)] tracking-[0.3em] uppercase mt-0 opacity-85 pl-[0.3em]">
-          {parts.year}
-        </span>
+        {language === 'gu' ? (
+          <span className="font-display text-[clamp(22px,3.4svh,30px)] font-semibold tracking-[0.08em] leading-none my-2">
+            {formatNumericDate(data.date)}
+          </span>
+        ) : (
+          <>
+            <span className="font-body text-[clamp(10.5px,1.35svh,13px)] tracking-[0.34em] uppercase opacity-85 pl-[0.34em]">
+              {parts.month}
+            </span>
+            <span className="fresco-hero-day font-display leading-none mt-0.5">
+              {parts.day}
+            </span>
+            <span className="font-body text-[clamp(10px,1.25svh,12px)] tracking-[0.32em] uppercase mt-0.5 opacity-80 pl-[0.32em]">
+              {parts.weekday}
+            </span>
+            <span className="font-body text-[clamp(10.5px,1.35svh,13px)] tracking-[0.3em] uppercase mt-0 opacity-85 pl-[0.3em]">
+              {parts.year}
+            </span>
+          </>
+        )}
       </div>
     </motion.div>
   );

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { getLocaleCode } from '../utils/dateUtils';
+import { getLocaleCode, formatNumericDate } from '../utils/dateUtils';
 
 const WeddingContext = createContext(null);
 
@@ -39,6 +39,7 @@ export function WeddingProvider({ data, children }) {
 
   const formatDateFull = useCallback(
     (dateStr) => {
+      if (language === 'gu') return formatNumericDate(dateStr);
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(Date.UTC(y, m - 1, d));
       const locale = getLocaleCode(language);
@@ -55,6 +56,7 @@ export function WeddingProvider({ data, children }) {
 
   const formatDateDay = useCallback(
     (dateStr) => {
+      if (language === 'gu') return formatNumericDate(dateStr);
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(Date.UTC(y, m - 1, d));
       const locale = getLocaleCode(language);
