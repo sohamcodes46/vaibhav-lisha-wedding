@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Invitation Links · Vaibhav &amp; Lisha</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #f8f4ea;
+        color: #1f2412;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #fffdf7;
+        border: 1px solid rgba(23, 73, 103, 0.22);
+        border-radius: 14px;
+        padding: 28px 24px;
+        box-shadow: 0 10px 30px rgba(23, 73, 103, 0.08);
+      }
+      .card.wide {
+        max-width: 960px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        color: #174967;
+        font-weight: 700;
+      }
+      .sub {
+        margin: 0 0 20px;
+        font-size: 13.5px;
+        color: #535b2f;
+      }
+      label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #174967;
+        margin-bottom: 6px;
+      }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid rgba(23, 73, 103, 0.3);
+        border-radius: 8px;
+        font-size: 15px;
+        background: #fff;
+        margin-bottom: 14px;
+      }
+      input:focus {
+        outline: 2px solid rgba(23, 73, 103, 0.35);
+        border-color: #174967;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #174967;
+        color: #fffaf0;
+        text-decoration: none;
+        transition: opacity 0.15s ease;
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+      .btn.full {
+        width: 100%;
+      }
+      .btn.sm {
+        padding: 6px 11px;
+        font-size: 12.5px;
+      }
+      .btn.outline {
+        background: transparent;
+        color: #174967;
+        border: 1px solid rgba(23, 73, 103, 0.35);
+      }
+      .btn.copied {
+        background: #2e6b3e;
+        color: #fff;
+      }
+      .error {
+        margin: 0 0 12px;
+        color: #b91c1c;
+        font-size: 13px;
+        display: none;
+      }
+      .header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(23, 73, 103, 0.14);
+        vertical-align: middle;
+      }
+      th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #174967;
+        background: rgba(23, 73, 103, 0.05);
+      }
+      .variant-title {
+        font-weight: 700;
+        color: #174967;
+      }
+      .variant-desc {
+        font-size: 12px;
+        color: #535b2f;
+        margin-top: 2px;
+      }
+      .link-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .url-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: #374151;
+        word-break: break-all;
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="login-card" class="card">
+      <h1>Invitation Links</h1>
+      <p class="sub">Vaibhav &amp; Lisha · Sign in to view &amp; copy variant URLs</p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" type="text" autocomplete="username" required />
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <p id="login-error" class="error">Invalid username or password.</p>
+        <button type="submit" class="btn full">Unlock Links</button>
+      </form>
+    </div>
+
+    <div id="links-card" class="card wide hidden">
+      <div class="header-row">
+        <div>
+          <h1>Invitation Variant Links</h1>
+          <p class="sub" style="margin-bottom: 0">
+            Click Copy to copy a guest-specific URL (English or Gujarati).
+          </p>
+        </div>
+        <button id="lock-btn" type="button" class="btn outline sm">Lock</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variant</th>
+              <th>English Link</th>
+              <th>Gujarati Link (/guj/)</th>
+            </tr>
+          </thead>
+          <tbody id="links-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = {
+        salt: "wlvuh912afECsOjO6Jm0eA==",
+        iv: "NdagNwAm/XywZJWm",
+        ct: "j6vOuslOF+U/np+w+F+c/ufOBfKIqNeukT83ZcYxjLJY7mNADYvjixG9xpWJKBK+RtvmuIjc2afkhr0KbCU0kd1u7A4eY3jTNyeEha+ly/cV7VsMatTLx6wV1bhM3jmUEmkZ6QXiylIVYbVx6SotP2GLLKwEqCVJurhhqEketq4S/kJVzHjUK1gV26nFmeUjJq5pYH7ayfFadGywZ9FgsmpWhxvf/qlm4A0z70fxY2DfF6d3n2CQR6R8q6OxLr9WMBodBwryaUMe/7Sbcurm4zYpghWnC02wD0g0zq5Zb2i2XID+5Ny0qRSYPwWjtKGn6JQ1ZdKIeaE+jscZs8fWrpnY8RspHHqjOtRVe3QltYumoMe5MPPl1bc6lqJUZ9Mc8itcX+Sxg9y0UmGQxgqRl1MgrnItoAs7S4j7j+CUzFSlmDt8CA2nA8DI5N2ec+d/CMyLkvBhzfgjPJ6SpbXGFJ/M3kr0BdVgwLklRYazv9P/fYxU8rMMxkJmlc0zpxyy5TTTFVj0i+jfmzCnNIFKHfIC7BMpeC5VeoSdHnSlrccXn1rYYNDkLR/hfOIYUJlZG2MXYJCyeJjgcvCcCFPSQqowI6Y8Qec6HLmV4ZQRKw6v4qfltqoifGrkXsHyvPosBa33sgOkYUjViL+347xsLFz5rr8g7yz9IcfTstJQBt+ubc+/9rEi58Hi6DKWpsHuHuqF0+DEPjO0MBM1errWETGVOoV/Q82AFokx28tSXM7TWvlZkCEYVXw9KgSEaUiDHG0dZfGob6Dk+J5fUDq0iZz+bLvVk0T8+U4lwqeVLeeQ6XH67oPGa5bN7eY9/UhAR3amIFHtpKSlI8tFt5tYGYHApKIfL27wES9SiPbkmNKB+OAQkTJzhojTi71z3RYMTe9xDGGKE0iu2kdQ+4pZh4rZELPT8ck2VfQF6Ij33LvHxupTKoHnwFz7eUZZMsk5ylgOpnkNm1iH1oNO7j2/+Nj6/ZewwqG63nGndD1KxoAYry2cPLZpumVsqcDGbVoITNRq6wi8MlNz2Kqlzq4uJn0wvGWLfaIiY7l6OS2Bk6iyho0jfJB96sa/21oFlNgFmJSQXaSLBv5ZDX5+5PTpfPICBn0Ly5YyM5OXMwA2bYUk6GMBargzeLSSMYPxoplz3Y6WkDAa5P+WSexewoGn1WL+o5HnygRYkboZBZUJs0C6cLNh3nddzX+u8bzTenIgc+Nw5WcjPdUrc+Cj3l6WcRnOnn8jLkqUZVLtNuirt4hc+ar4Fw71kuvaElgjZWfGrgwwNHka8sLNU0N/VzOFuhBTVO0aFdkd7/vweyjXqpw7mm4msnRHaiwl7xYsxXNauDEtQ3ihx/77IPILW489UCtg9bpGEMJeCLsz/w6Ezo02O5nNGMXirHVW9Ns5LaRFFCS/0eY7Su2nCMgyLVUgTr69Z4G98xD4je4vaiPPytQb5C8TcivE77EyYM4foeLVC0OmZVcj8m2i4jfBLrNhiBY36rKdcG7myeJVNpl0587dNFptBiCcjKf8Lw7X",
+      };
+
+      const SESSION_KEY = "vl_invite_links_v1";
+      const loginCard = document.getElementById("login-card");
+      const linksCard = document.getElementById("links-card");
+      const loginForm = document.getElementById("login-form");
+      const loginError = document.getElementById("login-error");
+      const linksBody = document.getElementById("links-body");
+      const lockBtn = document.getElementById("lock-btn");
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function decryptPayload(user, pass) {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey(
+          "raw",
+          enc.encode(user.trim() + ":" + pass),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        const key = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: b64ToBytes(PAYLOAD.salt),
+            iterations: 100000,
+            hash: "SHA-256",
+          },
+          keyMaterial,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(PAYLOAD.iv) },
+          key,
+          b64ToBytes(PAYLOAD.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(plain));
+      }
+
+      function makeCopyCell(url) {
+        const wrap = document.createElement("div");
+        wrap.className = "link-cell";
+
+        const code = document.createElement("span");
+        code.className = "url-text";
+        code.textContent = url;
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn sm";
+        copyBtn.textContent = "Copy";
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+          } catch {
+            const ta = document.createElement("textarea");
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          copyBtn.textContent = "Copied!";
+          copyBtn.classList.add("copied");
+          setTimeout(() => {
+            copyBtn.textContent = "Copy";
+            copyBtn.classList.remove("copied");
+          }, 1500);
+        });
+
+        const openLink = document.createElement("a");
+        openLink.href = url;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.className = "btn sm outline";
+        openLink.textContent = "Open";
+
+        actions.append(copyBtn, openLink);
+        wrap.append(code, actions);
+        return wrap;
+      }
+
+      function renderLinks(items) {
+        linksBody.innerHTML = "";
+        for (const item of items) {
+          const tr = document.createElement("tr");
+
+          const tdName = document.createElement("td");
+          const title = document.createElement("div");
+          title.className = "variant-title";
+          title.textContent = item.name;
+          const desc = document.createElement("div");
+          desc.className = "variant-desc";
+          desc.textContent = item.desc;
+          tdName.append(title, desc);
+
+          const tdEn = document.createElement("td");
+          tdEn.appendChild(makeCopyCell(item.en));
+
+          const tdGu = document.createElement("td");
+          tdGu.appendChild(makeCopyCell(item.gu));
+
+          tr.append(tdName, tdEn, tdGu);
+          linksBody.appendChild(tr);
+        }
+        loginCard.classList.add("hidden");
+        linksCard.classList.remove("hidden");
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.style.display = "none";
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        try {
+          const items = await decryptPayload(user, pass);
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(items));
+          renderLinks(items);
+        } catch {
+          loginError.style.display = "block";
+        }
+      });
+
+      lockBtn.addEventListener("click", () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        linksCard.classList.add("hidden");
+        loginCard.classList.remove("hidden");
+        loginForm.reset();
+      });
+
+      const cached = sessionStorage.getItem(SESSION_KEY);
+      if (cached) {
+        try {
+          renderLinks(JSON.parse(cached));
+        } catch {
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      }
+    </script>
+  </body>
+</html>
