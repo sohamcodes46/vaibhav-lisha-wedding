@@ -57,6 +57,22 @@ function gujLocaleBuildPlugin() {
         const [rawPathname, search = ''] = req.url.split('?');
         const qs = search ? `?${search}` : '';
 
+        if (rawPathname === '/' || rawPathname === '/index.html') {
+          const linksHtmlPath = path.resolve(server.config.root, 'src/links-home.html');
+          if (fs.existsSync(linksHtmlPath)) {
+            res.setHeader('Content-Type', 'text/html');
+            res.end(fs.readFileSync(linksHtmlPath, 'utf-8'));
+            return;
+          }
+        }
+
+        if (rawPathname === '/links' || rawPathname === '/links/') {
+          res.statusCode = 302;
+          res.setHeader('Location', `/${qs}`);
+          res.end();
+          return;
+        }
+
         if (rawPathname === '/guj') {
           res.statusCode = 302;
           res.setHeader('Location', `/guj/${qs}`);
@@ -169,6 +185,12 @@ function gujLocaleBuildPlugin() {
           })
         );
       }
+
+      const linksHtmlPath = path.resolve(process.cwd(), 'src/links-home.html');
+      if (fs.existsSync(linksHtmlPath)) {
+        fs.copyFileSync(linksHtmlPath, rootIndex);
+      }
+      fs.rmSync(path.join(distDir, 'links'), { recursive: true, force: true });
     },
   };
 }
