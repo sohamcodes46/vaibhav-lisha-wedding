@@ -203,6 +203,16 @@ export default function App() {
       })
       .then((cfg) => {
         const resolved = resolveConfigAssets(cfg);
+        const inviteEvents = document.documentElement.dataset.inviteEvents;
+        if (inviteEvents && inviteEvents !== 'all') {
+          const allowed = new Set(
+            inviteEvents
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          );
+          resolved.events = (resolved.events || []).filter((ev) => allowed.has(ev.id));
+        }
         document.title = resolved.meta?.title || `${resolved.names.join(' & ')} Wedding`;
         setData(resolved);
       })

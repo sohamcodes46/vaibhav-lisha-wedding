@@ -4,32 +4,71 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-function gujLocaleBuildPlugin() {
-  const injectGujDefaults = (html) =>
-    html
-      .replace('<html lang="en">', '<html lang="gu" data-default-lang="gu">')
-      .replace(
-        '<meta property="og:url" content="https://www.vaibhavlisha.love/" />',
-        '<meta property="og:url" content="https://www.vaibhavlisha.love/guj/" />'
-      );
+const INVITE_VARIANTS = {
+  k7m9x2: {
+    events: 'mandap-muhrat,carnival,bollywood-night',
+    guest: 'couple',
+  },
+  p4w8q1: {
+    events: 'mandap-muhrat,carnival,bollywood-night',
+    guest: 'family',
+  },
+  n3v6t8: {
+    events: 'all',
+    guest: 'couple',
+  },
+  r2b5y9: {
+    events: 'all',
+    guest: 'family',
+  },
+  d8f4h3: {
+    events: 'bollywood-night',
+    guest: 'couple',
+  },
+  m6c9z1: {
+    events: 'bollywood-night',
+    guest: 'family',
+  },
+};
 
+function injectRouteHtml(html, { isGuj = false, events = null, guest = null, ogPath = '/' } = {}) {
+  const attrs = [];
+  if (isGuj) attrs.push('lang="gu"', 'data-default-lang="gu"');
+  else attrs.push('lang="en"');
+  if (events) attrs.push(`data-invite-events="${events}"`);
+  if (guest) attrs.push(`data-invite-guest="${guest}"`);
+
+  let out = html
+    .replace('<head>', '<head>\n    <base href="/" />')
+    .replace('<html lang="en">', `<html ${attrs.join(' ')}>`)
+    .replace(
+      '<meta property="og:url" content="https://www.vaibhavlisha.love/" />',
+      `<meta property="og:url" content="https://www.vaibhavlisha.love${ogPath}" />`
+    );
+  return out;
+}
+
+function gujLocaleBuildPlugin() {
   return {
     name: 'guj-locale-build',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (!req.url) return next();
-        const [pathname, search = ''] = req.url.split('?');
-        if (pathname === '/guj') {
+        const [rawPathname, search = ''] = req.url.split('?');
+        const qs = search ? `?${search}` : '';
+
+        if (rawPathname === '/guj') {
           res.statusCode = 302;
-          res.setHeader('Location', `/guj/${search ? `?${search}` : ''}`);
+          res.setHeader('Location', `/guj/${qs}`);
           res.end();
           return;
         }
-        if (pathname === '/guj/' || pathname === '/guj/index.html') {
+
+        if (rawPathname === '/guj/' || rawPathname === '/guj/index.html') {
           const htmlPath = path.resolve(server.config.root, 'index.html');
           const raw = fs.readFileSync(htmlPath, 'utf-8');
           server
-            .transformIndexHtml(req.url, injectGujDefaults(raw))
+            .transformIndexHtml(req.url, injectRouteHtml(raw, { isGuj: true, ogPath: '/guj/' }))
             .then((transformed) => {
               res.setHeader('Content-Type', 'text/html');
               res.end(transformed);
@@ -37,31 +76,98 @@ function gujLocaleBuildPlugin() {
             .catch(next);
           return;
         }
-        if (pathname.startsWith('/guj/')) {
-          req.url = pathname.slice(4) + (search ? `?${search}` : '');
+
+        const segs = rawPathname.split('/').filter(Boolean);
+        const slug = segs[0];
+        if (slug && INVITE_VARIANTS[slug]) {
+          const variant = INVITE_VARIANTS[slug];
+          const isGuj = segs[1] === 'guj';
+
+          if (rawPathname === `/${slug}` || (isGuj && rawPathname === `/${slug}/guj`)) {
+            res.statusCode = 302;
+            res.setHeader('Location', `${rawPathname}/${qs}`);
+            res.end();
+            return;
+          }
+
+          if (
+            rawPathname === `/${slug}/` ||
+            rawPathname === `/${slug}/index.html` ||
+            (isGuj && (rawPathname === `/${slug}/guj/` || rawPathname === `/${slug}/guj/index.html`))
+          ) {
+            const htmlPath = path.resolve(server.config.root, 'index.html');
+            const raw = fs.readFileSync(htmlPath, 'utf-8');
+            const ogPath = isGuj ? `/${slug}/guj/` : `/${slug}/`;
+            server
+              .transformIndexHtml(
+                req.url,
+                injectRouteHtml(raw, {
+                  isGuj,
+                  events: variant.events,
+                  guest: variant.guest,
+                  ogPath,
+                })
+              )
+              .then((transformed) => {
+                res.setHeader('Content-Type', 'text/html');
+                res.end(transformed);
+              })
+              .catch(next);
+            return;
+          }
+
+          const prefix = isGuj ? `/${slug}/guj` : `/${slug}`;
+          if (rawPathname.startsWith(`${prefix}/`)) {
+            req.url = rawPathname.slice(prefix.length) + qs;
+          }
+        } else if (rawPathname.startsWith('/guj/')) {
+          req.url = rawPathname.slice(4) + qs;
         }
+
         next();
       });
     },
     closeBundle() {
       const distDir = path.resolve(process.cwd(), 'dist');
-      const gujDir = path.join(distDir, 'guj');
-      const legacyGuDir = path.join(distDir, 'gu');
-      if (!fs.existsSync(distDir)) return;
+      const rootIndex = path.join(distDir, 'index.html');
+      if (!fs.existsSync(distDir) || !fs.existsSync(rootIndex)) return;
 
-      fs.rmSync(legacyGuDir, { recursive: true, force: true });
+      const baseHtml = fs.readFileSync(rootIndex, 'utf-8');
+
+      fs.rmSync(path.join(distDir, 'gu'), { recursive: true, force: true });
+
+      const gujDir = path.join(distDir, 'guj');
       fs.rmSync(gujDir, { recursive: true, force: true });
       fs.mkdirSync(gujDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(gujDir, 'index.html'),
+        injectRouteHtml(baseHtml, { isGuj: true, ogPath: '/guj/' })
+      );
 
-      for (const entry of fs.readdirSync(distDir)) {
-        if (entry === 'guj' || entry === 'gu' || entry === 'v1') continue;
-        fs.cpSync(path.join(distDir, entry), path.join(gujDir, entry), { recursive: true });
-      }
+      for (const [slug, variant] of Object.entries(INVITE_VARIANTS)) {
+        const slugDir = path.join(distDir, slug);
+        const slugGujDir = path.join(slugDir, 'guj');
+        fs.rmSync(slugDir, { recursive: true, force: true });
+        fs.mkdirSync(slugGujDir, { recursive: true });
 
-      const gujIndex = path.join(gujDir, 'index.html');
-      if (fs.existsSync(gujIndex)) {
-        const html = fs.readFileSync(gujIndex, 'utf-8');
-        fs.writeFileSync(gujIndex, injectGujDefaults(html));
+        fs.writeFileSync(
+          path.join(slugDir, 'index.html'),
+          injectRouteHtml(baseHtml, {
+            isGuj: false,
+            events: variant.events,
+            guest: variant.guest,
+            ogPath: `/${slug}/`,
+          })
+        );
+        fs.writeFileSync(
+          path.join(slugGujDir, 'index.html'),
+          injectRouteHtml(baseHtml, {
+            isGuj: true,
+            events: variant.events,
+            guest: variant.guest,
+            ogPath: `/${slug}/guj/`,
+          })
+        );
       }
     },
   };

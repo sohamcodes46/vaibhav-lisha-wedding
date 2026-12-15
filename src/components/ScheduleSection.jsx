@@ -83,14 +83,35 @@ function BeatingHeart({ className, heartClassName }) {
   );
 }
 
-function FamilyChecklist({ t }) {
+function CheckMarkIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className="absolute -top-[5px] -right-[5px] w-[24px] h-[24px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]"
+    >
+      <path
+        d="M4.5 12.5L9.5 17.5L20 5.5"
+        stroke="#eab308"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function FamilyChecklist({ t, guestType }) {
+  const isCouple = guestType === 'couple';
   return (
     <div className="mt-6 mb-10 flex items-center justify-center gap-6 sm:gap-8 text-[15px] sm:text-base font-body font-medium text-foreground">
       <div className="inline-flex items-center gap-2">
         <span
-          className="inline-flex items-center justify-center w-[18px] h-[18px] border-2 border-[#174967] rounded-[2px] bg-transparent shrink-0"
+          className="relative inline-flex items-center justify-center w-[18px] h-[18px] border-2 border-[#174967] rounded-[2px] bg-transparent shrink-0"
           aria-hidden="true"
-        />
+        >
+          {isCouple && <CheckMarkIcon />}
+        </span>
         <span>{t('program.mrMrs')}</span>
       </div>
       <div className="inline-flex items-center gap-2">
@@ -98,19 +119,7 @@ function FamilyChecklist({ t }) {
           className="relative inline-flex items-center justify-center w-[18px] h-[18px] border-2 border-[#174967] rounded-[2px] bg-transparent shrink-0"
           aria-hidden="true"
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            className="absolute -top-[5px] -right-[5px] w-[24px] h-[24px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]"
-          >
-            <path
-              d="M4.5 12.5L9.5 17.5L20 5.5"
-              stroke="#eab308"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          {!isCouple && <CheckMarkIcon />}
         </span>
         <span>{t('program.withFamily')}</span>
       </div>
@@ -118,7 +127,7 @@ function FamilyChecklist({ t }) {
   );
 }
 
-function DayTimeline({ dayNumber, events, baseDate, language, t }) {
+function DayTimeline({ dayNumber, events, baseDate, language, t, guestType }) {
   const timelineRef = useRef(null);
   const heartRef = useRef(null);
 
@@ -210,13 +219,17 @@ function DayTimeline({ dayNumber, events, baseDate, language, t }) {
         ))}
       </div>
 
-      <FamilyChecklist t={t} />
+      <FamilyChecklist t={t} guestType={guestType} />
     </div>
   );
 }
 
 export function ScheduleSection() {
   const { t, language, data } = useWedding();
+  const guestType =
+    typeof document !== 'undefined' && document.documentElement.dataset.inviteGuest === 'couple'
+      ? 'couple'
+      : 'family';
 
   const dayOffsets = [...new Set((data.events ?? []).map((ev) => ev.dayOffset ?? 0))].sort(
     (a, b) => a - b
@@ -255,6 +268,7 @@ export function ScheduleSection() {
           baseDate={data.date}
           language={language}
           t={t}
+          guestType={guestType}
         />
       ))}
 
