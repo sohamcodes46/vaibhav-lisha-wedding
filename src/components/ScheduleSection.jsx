@@ -83,17 +83,44 @@ function BeatingHeart({ className, heartClassName }) {
   );
 }
 
-export function ScheduleSection() {
-  const { t, language, data } = useWedding();
+function FamilyChecklist({ t }) {
+  return (
+    <div className="mt-6 mb-10 flex items-center justify-center gap-6 sm:gap-8 text-[15px] sm:text-base font-body font-medium text-foreground">
+      <div className="inline-flex items-center gap-2">
+        <span
+          className="inline-flex items-center justify-center w-[18px] h-[18px] border-2 border-[#174967] rounded-[2px] bg-transparent shrink-0"
+          aria-hidden="true"
+        />
+        <span>{t('program.mrMrs')}</span>
+      </div>
+      <div className="inline-flex items-center gap-2">
+        <span
+          className="relative inline-flex items-center justify-center w-[18px] h-[18px] border-2 border-[#174967] rounded-[2px] bg-transparent shrink-0"
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="absolute -top-[5px] -right-[5px] w-[24px] h-[24px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]"
+          >
+            <path
+              d="M4.5 12.5L9.5 17.5L20 5.5"
+              stroke="#eab308"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+        <span>{t('program.withFamily')}</span>
+      </div>
+    </div>
+  );
+}
+
+function DayTimeline({ dayNumber, events, baseDate, language, t }) {
   const timelineRef = useRef(null);
   const heartRef = useRef(null);
-
-  const dayOffsets = [...new Set((data.events ?? []).map((ev) => ev.dayOffset ?? 0))].sort(
-    (a, b) => a - b
-  );
-  const days = (dayOffsets.length ? dayOffsets : [0]).map((offset) =>
-    parseUtcDate(data.date, offset).getUTCDate()
-  );
 
   useEffect(() => {
     let rafId = 0;
@@ -128,6 +155,79 @@ export function ScheduleSection() {
   }, []);
 
   return (
+    <div className="mb-8 last:mb-0">
+      <div className="flex items-center justify-center mb-6">
+        <div className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16">
+          <BeatingHeart
+            className="absolute inset-0"
+            heartClassName="absolute inset-0 translate-y-[2px] w-full h-full"
+          />
+          <span className="relative font-display text-xl md:text-2xl text-primary-foreground pt-1">
+            {dayNumber}
+          </span>
+        </div>
+      </div>
+
+      <div className="hindu-timeline" ref={timelineRef}>
+        <div className="hindu-timeline-line" aria-hidden="true" />
+        <div ref={heartRef} className="timeline-scroll-heart" aria-hidden="true">
+          <HeartIcon className="w-full h-full" />
+        </div>
+
+        {events.map((ev, idx) => (
+          <motion.div
+            key={ev.id}
+            className={
+              idx % 2 === 0
+                ? 'hindu-timeline-row'
+                : 'hindu-timeline-row hindu-timeline-reverse'
+            }
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.1 + idx * 0.06 }}
+          >
+            <div className="hindu-timeline-copy font-body">
+              <h3 className="hindu-timeline-name font-display">
+                {getEventLabel(ev, language)}
+              </h3>
+              <div className="hindu-timeline-date">
+                <span>{formatEventDate(ev, baseDate, language)}</span>
+                <span>{formatEventTimeRange(ev, language)}</span>
+              </div>
+            </div>
+
+            <img
+              src={ev.image}
+              alt=""
+              aria-hidden="true"
+              width={112}
+              height={112}
+              loading="lazy"
+              className="hindu-timeline-art"
+            />
+          </motion.div>
+        ))}
+      </div>
+
+      <FamilyChecklist t={t} />
+    </div>
+  );
+}
+
+export function ScheduleSection() {
+  const { t, language, data } = useWedding();
+
+  const dayOffsets = [...new Set((data.events ?? []).map((ev) => ev.dayOffset ?? 0))].sort(
+    (a, b) => a - b
+  );
+  const dayGroups = (dayOffsets.length ? dayOffsets : [0]).map((offset) => ({
+    offset,
+    dayNumber: parseUtcDate(data.date, offset).getUTCDate(),
+    events: (data.events ?? []).filter((ev) => (ev.dayOffset ?? 0) === offset),
+  }));
+
+  return (
     <section
       id="celebrations"
       className="relative pt-[72px] pb-12 md:pt-[96px] md:pb-16 px-6 overflow-hidden"
@@ -147,64 +247,16 @@ export function ScheduleSection() {
         </p>
       </motion.div>
 
-      <div className="flex items-center justify-center gap-4 md:gap-6 mb-6">
-        {days.map((d) => (
-          <div
-            key={d}
-            className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16"
-          >
-            <BeatingHeart
-              className="absolute inset-0"
-              heartClassName="absolute inset-0 translate-y-[2px] w-full h-full"
-            />
-            <span className="relative font-display text-xl md:text-2xl text-primary-foreground pt-1">
-              {d}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <div className="hindu-timeline" ref={timelineRef}>
-        <div className="hindu-timeline-line" aria-hidden="true" />
-        <div ref={heartRef} className="timeline-scroll-heart" aria-hidden="true">
-          <HeartIcon className="w-full h-full" />
-        </div>
-
-        {data.events.map((ev, idx) => (
-          <motion.div
-            key={ev.id}
-            className={
-              idx % 2 === 0
-                ? 'hindu-timeline-row'
-                : 'hindu-timeline-row hindu-timeline-reverse'
-            }
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 + idx * 0.06 }}
-          >
-            <div className="hindu-timeline-copy font-body">
-              <h3 className="hindu-timeline-name font-display">
-                {getEventLabel(ev, language)}
-              </h3>
-              <div className="hindu-timeline-date">
-                <span>{formatEventDate(ev, data.date, language)}</span>
-                <span>{formatEventTimeRange(ev, language)}</span>
-              </div>
-            </div>
-
-            <img
-              src={ev.image}
-              alt=""
-              aria-hidden="true"
-              width={112}
-              height={112}
-              loading="lazy"
-              className="hindu-timeline-art"
-            />
-          </motion.div>
-        ))}
-      </div>
+      {dayGroups.map((group) => (
+        <DayTimeline
+          key={group.offset}
+          dayNumber={group.dayNumber}
+          events={group.events}
+          baseDate={data.date}
+          language={language}
+          t={t}
+        />
+      ))}
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
