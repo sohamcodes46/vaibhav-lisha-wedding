@@ -148,12 +148,12 @@ export function FooterSection({ name1, name2 }) {
           <p className="text-xs md:text-sm tracking-[0.18em] uppercase text-[#174967]">
             Design by{' '}
             <a
-              href="https://vector-scale.vercel.app/"
+              href="https://www.vectorscales.in/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold underline underline-offset-4 hover:text-[#103c57] transition-colors"
             >
-              Vector Scale
+              VectorScales
             </a>
           </p>
           <a
