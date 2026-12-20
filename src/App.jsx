@@ -212,6 +212,9 @@ export default function App() {
               .filter(Boolean)
           );
           resolved.events = (resolved.events || []).filter((ev) => allowed.has(ev.id));
+          if (!resolved.events.some((ev) => (ev.dayOffset ?? 0) === 0)) {
+            resolved.sections = { ...resolved.sections, celebration: false };
+          }
         }
         document.title = resolved.meta?.title || `${resolved.names.join(' & ')} Wedding`;
         setData(resolved);
