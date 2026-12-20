@@ -245,6 +245,26 @@ export function ScheduleSection() {
       id="celebrations"
       className="relative pt-[72px] pb-12 md:pt-[96px] md:pb-16 px-6 overflow-hidden"
     >
+      {!data.sections?.celebration && (
+        <div className="-mx-6 -mt-[72px] md:-mt-[96px] mb-6 overflow-x-clip">
+          <img
+            src="./vrindavan/art/keshi-ghat-bright-v3.webp"
+            width={1774}
+            height={887}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none relative left-1/2 -translate-x-1/2 block w-[112vw] max-w-none md:w-[100vw]"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent 0%, transparent 20%, black 38%, black 84%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to bottom, transparent 0%, transparent 20%, black 38%, black 84%, transparent 100%)',
+            }}
+          />
+        </div>
+      )}
+
       <motion.div
         className="text-center mb-10"
         initial={{ opacity: 0, y: 20 }}
