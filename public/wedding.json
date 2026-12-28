@@ -203,6 +203,7 @@
       "labelGu": "બોલીવુડ નાઇટ",
       "dayOffset": -1,
       "time": "19:00",
+      "timeNoteGu": "ભોજન સાથે",
       "image": "/vrindavan/assets/hindu-sangeet.webp",
       "venue": "Shree Dhara Lawns",
       "venueGu": "શ્રી ધારા લોન્સ",
@@ -300,7 +301,7 @@
           {
             "cols": [
               "Shree Hardikbhai Pravinbhai Karetiya",
-              "Shree Hevinbhai Ravjibhai Karetiya",
+              "Shree Hevinbhai Ghanshyambhai Karetiya",
               "Shree Jaydeepbhai Pravinbhai Karetiya",
               "Shree Krunalbhai Kantibhai Karetiya",
               "Shree Gautambhai Bharatbhai Karetiya",
@@ -382,7 +383,7 @@
           {
             "cols": [
               "શ્રી હાર્દિકભાઈ પ્રવિણભાઈ કારેટીયા",
-              "શ્રી હેવિનભાઈ રવજીભાઈ કારેટીયા",
+              "શ્રી હેવિનભાઈ ઘનશ્યામભાઈ કારેટીયા",
               "શ્રી જયદીપભાઈ પ્રવિણભાઈ કારેટીયા",
               "શ્રી કૃણાલભાઈ કાંતિભાઈ કારેટીયા",
               "શ્રી ગૌતમભાઈ ભરતભાઈ કારેટીયા",

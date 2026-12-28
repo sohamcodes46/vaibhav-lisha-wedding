@@ -202,7 +202,10 @@ function DayTimeline({ dayNumber, events, baseDate, language, t, guestType }) {
               </h3>
               <div className="hindu-timeline-date">
                 <span>{formatEventDate(ev, baseDate, language)}</span>
-                <span>{formatEventTimeRange(ev, language)}</span>
+                <span>
+                  {formatEventTimeRange(ev, language)}
+                  {language === 'gu' && ev.timeNoteGu ? ` · ${ev.timeNoteGu}` : ''}
+                </span>
               </div>
             </div>
 
