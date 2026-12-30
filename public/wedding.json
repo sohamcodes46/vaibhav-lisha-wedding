@@ -90,6 +90,7 @@
       "maps.subtitle": "Choose a celebration to find its pin.",
       "maps.label": "Choose an event",
       "maps.open": "Open in Google Maps",
+      "maps.hint": "Tap any event to open in Google Maps",
       "scroll.mode": "Auto-scroll",
       "scroll.paused": "Paused",
       "scroll.next": "Next",
@@ -145,6 +146,7 @@
       "maps.subtitle": "નકશા પર સ્થાન જોવા માટે પ્રસંગ પસંદ કરો.",
       "maps.label": "પ્રસંગ પસંદ કરો",
       "maps.open": "Google Maps માં ખોલો",
+      "maps.hint": "Google Maps માં ખોલવા કોઈપણ પ્રસંગ પર ટૅપ કરો",
       "scroll.mode": "ઓટો-સ્ક્રોલ",
       "scroll.paused": "રોકાયેલ",
       "scroll.next": "આગળની ગતિ",
@@ -305,7 +307,7 @@
               "Shree Jaydeepbhai Pravinbhai Karetiya",
               "Shree Krunalbhai Kantibhai Karetiya",
               "Shree Gautambhai Bharatbhai Karetiya",
-              "Shree Chintanbhai Ravjibhai Karetiya"
+              "Shree Chintanbhai Ghanshyambhai Karetiya"
             ]
           },
           {
@@ -396,7 +398,7 @@
               "શ્રી જયદીપભાઈ પ્રવિણભાઈ કારેટીયા",
               "શ્રી કૃણાલભાઈ કાંતિભાઈ કારેટીયા",
               "શ્રી ગૌતમભાઈ ભરતભાઈ કારેટીયા",
-              "શ્રી ચિંતનભાઈ રવજીભાઈ કારેટીયા"
+              "શ્રી ચિંતનભાઈ ઘનશ્યામભાઈ કારેટીયા"
             ]
           },
           {

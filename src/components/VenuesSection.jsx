@@ -3,8 +3,6 @@ import L from 'leaflet';
 import { motion } from 'framer-motion';
 import { useWedding } from '../context/WeddingContext';
 import {
-  formatEventDate,
-  formatEventTimeRange,
   getEventLabel,
   getEventVenue,
   getGoogleMapsUrl,
@@ -186,43 +184,25 @@ export function VenuesSection() {
 
           <nav className="venue-event-chips" aria-label={t('maps.label')}>
             {data.events.map((ev) => (
-              <button
+              <a
                 key={ev.id}
-                type="button"
-                aria-pressed={selectedId === ev.id}
+                href={getGoogleMapsUrl(ev)}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setSelectedId(ev.id)}
               >
-                {getEventLabel(ev, language)}
-              </button>
+                <img
+                  className="venue-chip-pin"
+                  src={PEACOCK_PIN_URL}
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>{getEventLabel(ev, language)}</span>
+              </a>
             ))}
           </nav>
 
-          <div className="hindu-map-details" aria-live="polite">
-            <h3 className="font-display">
-              <img
-                className="venue-title-pin"
-                src={PEACOCK_PIN_URL}
-                alt=""
-                aria-hidden="true"
-              />
-              {getEventVenue(selected, language)}
-            </h3>
-            <p>{selected.address}</p>
-            <p>
-              {formatEventDate(selected, data.date, language, { weekday: 'long' })} ·{' '}
-              {formatEventTimeRange(selected, language)}
-            </p>
-          </div>
-
-          <div className="hindu-map-actions">
-            <a
-              href={getGoogleMapsUrl(selected)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('maps.open')}
-            </a>
-          </div>
+          <p className="venue-map-hint font-body">{t('maps.hint')}</p>
         </div>
       </motion.div>
     </section>

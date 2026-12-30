@@ -900,35 +900,49 @@ button[lang]:focus-visible {
 .venue-event-chips {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  margin: 16px 0;
+  gap: 8px;
+  margin: 16px 0 4px;
 }
 
-.venue-event-chips button {
-  padding: 8px 4px;
+.venue-event-chips a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
   border: 1px solid #17496744;
   border-radius: 20px;
   font: 12.5px var(--font-body);
   color: #174967;
   background: #fffaf0;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.venue-event-chips button:last-child:nth-child(odd) {
+.venue-chip-pin {
+  width: 17px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.venue-event-chips a:last-child:nth-child(odd) {
   grid-column: 1 / -1;
   justify-self: center;
-  width: calc(50% - 3px);
+  width: calc(50% - 4px);
 }
 
-.venue-event-chips button[aria-pressed="true"] {
-  background: #174967;
-  color: #fffaf0;
-}
-
-.venue-event-chips button:focus-visible,
+.venue-event-chips a:focus-visible,
 .peacock-venue-marker:focus-visible {
   outline: 2px solid #b48a3c;
   outline-offset: 3px;
+}
+
+.venue-map-hint {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: hsl(var(--primary) / 0.78);
 }
 
 .hindu-map-details {
